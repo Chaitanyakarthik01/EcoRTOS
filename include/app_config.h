@@ -1,0 +1,29 @@
+/* include/app_config.h - single place for all tunable application parameters */
+#ifndef APP_CONFIG_H
+#define APP_CONFIG_H
+
+/* Task periods (ms) */
+#define SENSOR_PERIOD_MS          1000
+#define PROCESSING_PERIOD_MS      2000
+#define COMMUNICATION_PERIOD_MS   5000
+#define LOGGING_PERIOD_MS        10000
+
+/* Task priorities (higher number = higher priority) */
+#define SENSOR_PRIORITY              3
+#define PROCESSING_PRIORITY          2
+#define COMMUNICATION_PRIORITY       4
+#define LOGGING_PRIORITY             1
+
+/* Simulated CPU work per job (loop iterations); placeholders, calibrated later */
+#define SENSOR_WORK_ITERATIONS        100000UL
+#define PROCESSING_WORK_ITERATIONS    400000UL
+#define COMMUNICATION_WORK_ITERATIONS 300000UL
+#define LOGGING_WORK_ITERATIONS       100000UL
+
+/* Stack size for each application task (FreeRTOS stack units) */
+#define APP_TASK_STACK_SIZE          ( configMINIMAL_STACK_SIZE * 2 )
+
+/* Simulation duration for one experiment (seconds) */
+#define EXPERIMENT_DURATION_SEC       300
+
+#endif
