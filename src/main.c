@@ -1,14 +1,19 @@
-/* src/main.c - M1: creates the four sensor-node tasks and starts the scheduler */
+/* src/main.c - creates the queues and the four sensor-node tasks, starts the scheduler */
 #include <stdio.h>
 #include "FreeRTOS.h"
 #include "task.h"
+#include "queue.h"
 
 #include "app_config.h"
 #include "sensor_task.h"
+#include "processing_task.h"
 
-extern void ProcessingTask(void *pvParameters);
 extern void CommunicationTask(void *pvParameters);
 extern void LoggingTask(void *pvParameters);
+
+/* Data-flow queues */
+QueueHandle_t sensorQueue    = NULL;   /* Sensor     -> Processing    */
+QueueHandle_t processedQueue = NULL;   /* Processing -> Communication */
 
 static int create_task(TaskFunction_t fn, const char *name, UBaseType_t priority)
 {
@@ -24,7 +29,16 @@ int main(void)
 {
     setvbuf(stdout, NULL, _IOLBF, 0);   /* line-buffered: output survives pipes and Ctrl+C */
 
-    printf("\n=== EcoRTOS Simulation (M1) ===\n");
+    printf("\n=== EcoRTOS Simulation (M2) ===\n");
+
+    sensorQueue    = xQueueCreate(SENSOR_QUEUE_LENGTH,    sizeof(SensorData));
+    processedQueue = xQueueCreate(PROCESSED_QUEUE_LENGTH, sizeof(ProcessedData));
+
+    if (sensorQueue == NULL || processedQueue == NULL)
+    {
+        printf("ERROR: queue creation failed\n");
+        return 1;
+    }
 
     if (!create_task(SensorTask,        "Sensor",        SENSOR_PRIORITY)        ||
         !create_task(ProcessingTask,    "Processing",    PROCESSING_PRIORITY)    ||

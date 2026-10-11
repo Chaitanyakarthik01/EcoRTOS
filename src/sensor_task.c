@@ -1,26 +1,54 @@
-/* src/sensor_task.c - M1 version: periodic task with simulated CPU work */
+/* src/sensor_task.c - M2 version: produces simulated readings into sensorQueue */
 #include <stdio.h>
 #include "FreeRTOS.h"
 #include "task.h"
+#include "queue.h"
 
 #include "app_config.h"
 #include "sim_work.h"
 #include "sensor_task.h"
 
+/* Created in main.c: Sensor -> Processing */
+extern QueueHandle_t sensorQueue;
+
 void SensorTask(void *pvParameters)
 {
     TickType_t lastWakeTime = xTaskGetTickCount();
+    uint32_t sequence = 0;
+    uint32_t dropped = 0;
 
     (void) pvParameters;
 
     for (;;)
     {
+        SensorData sample;
+
         simulate_cpu_work(SENSOR_WORK_ITERATIONS);
 
-        printf("[%6lu ms] Sensor        : reading data\n",
-               (unsigned long)(xTaskGetTickCount() * portTICK_PERIOD_MS));
+        sample.sequence     = sequence++;
+        sample.timestamp_ms = (uint32_t)(xTaskGetTickCount() * portTICK_PERIOD_MS);
 
-        /* Fixed-rate wake-up: no drift, unlike vTaskDelay() */
+        /* Deterministic simulated values: repeatable across runs and policies */
+        sample.temperature = 25.0f + (float)(sample.sequence % 10) * 0.2f;
+        sample.humidity    = 60.0f + (float)(sample.sequence % 5);
+
+        /* Do not block: a full queue means Processing is behind, so drop and count */
+        if (xQueueSend(sensorQueue, &sample, 0) == pdPASS)
+        {
+            printf("[%6lu ms] Sensor        : seq=%lu temp=%.1f C humidity=%.0f %%\n",
+                   (unsigned long)sample.timestamp_ms,
+                   (unsigned long)sample.sequence,
+                   sample.temperature, sample.humidity);
+        }
+        else
+        {
+            dropped++;
+            printf("[%6lu ms] Sensor        : seq=%lu DROPPED (queue full, total dropped=%lu)\n",
+                   (unsigned long)sample.timestamp_ms,
+                   (unsigned long)sample.sequence,
+                   (unsigned long)dropped);
+        }
+
         (void) xTaskDelayUntil(&lastWakeTime, pdMS_TO_TICKS(SENSOR_PERIOD_MS));
     }
 }

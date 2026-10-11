@@ -1,0 +1,21 @@
+/* include/processing_task.h - output record of the Processing task */
+#ifndef PROCESSING_TASK_H
+#define PROCESSING_TASK_H
+
+#include <stdint.h>
+
+/* One summary produced from a batch of sensor samples */
+typedef struct
+{
+    uint32_t first_sequence;       /* sequence number of first sample in batch */
+    uint32_t last_sequence;        /* sequence number of last sample in batch  */
+    uint32_t sample_count;         /* number of samples in this batch          */
+    float    moving_average;       /* moving average of recent temperatures    */
+    float    min_temperature;      /* minimum temperature in this batch        */
+    float    max_temperature;      /* maximum temperature in this batch        */
+    int      alarm;                /* 1 if the threshold was exceeded          */
+} ProcessedData;
+
+void ProcessingTask(void *pvParameters);
+
+#endif

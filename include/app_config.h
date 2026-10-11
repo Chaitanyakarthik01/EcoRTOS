@@ -20,6 +20,10 @@
 #define COMMUNICATION_WORK_ITERATIONS 300000UL
 #define LOGGING_WORK_ITERATIONS       100000UL
 
+/* Queue lengths (number of items) */
+#define SENSOR_QUEUE_LENGTH          16
+#define PROCESSED_QUEUE_LENGTH        8
+
 /* Stack size for each application task (FreeRTOS stack units) */
 #define APP_TASK_STACK_SIZE          ( configMINIMAL_STACK_SIZE * 2 )
 
