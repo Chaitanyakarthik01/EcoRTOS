@@ -7,6 +7,7 @@
 
 #include "app_config.h"
 #include "sim_work.h"
+#include "task_monitor.h"
 #include "sensor_task.h"
 #include "processing_task.h"
 
@@ -27,6 +28,8 @@ void ProcessingTask(void *pvParameters)
 
     for (;;)
     {
+        TaskMonitor_JobBegin(TASK_PROCESSING);
+
         SensorData    sample;
         ProcessedData result;
         uint32_t      count = 0;
@@ -88,6 +91,7 @@ void ProcessingTask(void *pvParameters)
                    (unsigned long)(xTaskGetTickCount() * portTICK_PERIOD_MS));
         }
 
-        (void) xTaskDelayUntil(&lastWakeTime, pdMS_TO_TICKS(PROCESSING_PERIOD_MS));
+        TaskMonitor_JobEnd(TASK_PROCESSING);
+        TaskMonitor_WaitNextPeriod(TASK_PROCESSING, &lastWakeTime);
     }
 }

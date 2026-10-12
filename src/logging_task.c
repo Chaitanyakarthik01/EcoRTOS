@@ -6,6 +6,7 @@
 
 #include "app_config.h"
 #include "sim_work.h"
+#include "task_monitor.h"
 
 /* Created in main.c */
 extern QueueHandle_t sensorQueue;      /* Sensor     -> Processing    */
@@ -20,6 +21,8 @@ void LoggingTask(void *pvParameters)
 
     for (;;)
     {
+        TaskMonitor_JobBegin(TASK_LOGGING);
+
         simulate_cpu_work_ms(LOGGING_WORK_MS);   /* cost of writing the record */
         recordNumber++;
 
@@ -30,6 +33,7 @@ void LoggingTask(void *pvParameters)
                (unsigned long)uxQueueMessagesWaiting(sensorQueue),    SENSOR_QUEUE_LENGTH,
                (unsigned long)uxQueueMessagesWaiting(processedQueue), PROCESSED_QUEUE_LENGTH);
 
-        (void) xTaskDelayUntil(&lastWakeTime, pdMS_TO_TICKS(LOGGING_PERIOD_MS));
+        TaskMonitor_JobEnd(TASK_LOGGING);
+        TaskMonitor_WaitNextPeriod(TASK_LOGGING, &lastWakeTime);
     }
 }

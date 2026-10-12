@@ -43,4 +43,15 @@
 #define COMMUNICATION_WORK_MS         150
 #define LOGGING_WORK_MS                80
 
+
+/* Task criticality: 1 = least important ... 5 = most important */
+#define SENSOR_CRITICALITY             5
+#define PROCESSING_CRITICALITY         3
+#define COMMUNICATION_CRITICALITY      5
+#define LOGGING_CRITICALITY            1
+
+/* Monitor task: prints the system status report */
+#define MONITOR_PERIOD_MS           5000
+#define MONITOR_PRIORITY               5
+
 #endif

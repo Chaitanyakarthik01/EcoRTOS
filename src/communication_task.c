@@ -6,6 +6,7 @@
 
 #include "app_config.h"
 #include "sim_work.h"
+#include "task_monitor.h"
 #include "processing_task.h"
 
 /* Created in main.c: Processing -> Communication */
@@ -20,6 +21,8 @@ void CommunicationTask(void *pvParameters)
 
     for (;;)
     {
+        TaskMonitor_JobBegin(TASK_COMMUNICATION);
+
         ProcessedData item;
         uint32_t summaries = 0;
         uint32_t samples   = 0;
@@ -60,6 +63,7 @@ void CommunicationTask(void *pvParameters)
                    (unsigned long)(xTaskGetTickCount() * portTICK_PERIOD_MS));
         }
 
-        (void) xTaskDelayUntil(&lastWakeTime, pdMS_TO_TICKS(COMMUNICATION_PERIOD_MS));
+        TaskMonitor_JobEnd(TASK_COMMUNICATION);
+        TaskMonitor_WaitNextPeriod(TASK_COMMUNICATION, &lastWakeTime);
     }
 }

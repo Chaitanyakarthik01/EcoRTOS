@@ -6,6 +6,7 @@
 
 #include "app_config.h"
 #include "sim_work.h"
+#include "task_monitor.h"
 #include "sensor_task.h"
 
 /* Created in main.c: Sensor -> Processing */
@@ -21,6 +22,8 @@ void SensorTask(void *pvParameters)
 
     for (;;)
     {
+        TaskMonitor_JobBegin(TASK_SENSOR);
+
         SensorData sample;
 
         simulate_cpu_work_ms(SENSOR_WORK_MS);
@@ -49,6 +52,7 @@ void SensorTask(void *pvParameters)
                    (unsigned long)dropped);
         }
 
-        (void) xTaskDelayUntil(&lastWakeTime, pdMS_TO_TICKS(SENSOR_PERIOD_MS));
+        TaskMonitor_JobEnd(TASK_SENSOR);
+        TaskMonitor_WaitNextPeriod(TASK_SENSOR, &lastWakeTime);
     }
 }
