@@ -7,7 +7,7 @@ implemented as a simulation on the FreeRTOS POSIX port (no physical hardware).
 
 - [x] M1 - FreeRTOS foundation: four periodic tasks, priorities, simulated CPU work
 - [x] M2 - Sensor-node pipeline: Sensor -> Processing -> Communication via queues, diagnostic Logging
-- [ ] M3 - Task monitoring
+- [x] M3 - Task monitoring: TaskInfo records, measured runtime, CPU utilization, status report
 - [ ] M4 - Energy and battery model
 - [ ] M5 - Energy-aware scheduler
 - [ ] M6 - Adaptive energy policy
@@ -31,15 +31,16 @@ By default the Makefile expects the kernel at
 
 ## M1 tasks
 
-| Task          | Period | Priority | Simulated work (iterations) |
-|---------------|--------|----------|-----------------------------|
-| Communication | 5 s    | 4        | 300000                      |
-| Sensor        | 1 s    | 3        | 100000                      |
-| Processing    | 2 s    | 2        | 400000                      |
-| Logging       | 10 s   | 1        | 100000                      |
+| Task          | Period | Priority | Simulated work per job (M3 onward) |
+|---------------|--------|----------|------------------------------------|
+| Communication | 5 s    | 4        | 150 ms CPU time                    |
+| Sensor        | 1 s    | 3        | 20 ms CPU time                     |
+| Processing    | 2 s    | 2        | 80 ms CPU time                     |
+| Logging       | 10 s   | 1        | 80 ms CPU time                     |
 
-All values are defined in `include/app_config.h`. The work-iteration counts are
-placeholders and will be calibrated in M3/M4. A 31 s execution trace is saved in
+All values are defined in `include/app_config.h`. In M1 the work was a loop with
+placeholder iteration counts; since M3 each cost is stated in milliseconds of CPU
+time (see the M3 section). A 31 s trace of the M1 version is saved in
 `docs/milestone_reports/m1_trace.txt`.
 
 ## M1 concepts
@@ -69,8 +70,9 @@ intervals measured from the previous wake time, giving a drift-free period.
 ## Known timing note
 
 Under WSL2 the simulated FreeRTOS clock runs slightly slower than real time.
-This does not change task ratios or priorities. Energy is accounted in
-simulated ticks, never wall-clock time. The exact ratio will be measured in M3.
+This does not change task ratios or priorities. The ratio was measured in M3: simulated
+time ran at about 0.87 to 0.92 of real time. The M4 energy model will be built so
+that its results do not depend on this ratio.
 
 ## Repository layout
 
@@ -115,3 +117,50 @@ Design notes:
 
 A 32 s trace is saved in `docs/milestone_reports/m2_trace.txt`. It shows
 contiguous sequence numbers across packets (no lost samples) and no queue overflow.
+
+## M3 task monitoring
+
+Each task records its own execution data in a `TaskInfo` structure (name, period,
+deadline, criticality, executions, deadline misses, total runtime, current period,
+enabled flag). A Monitor task (priority 5) prints a status report every 5 s.
+
+How execution time is measured:
+
+- **Runtime per job.** Each task calls `TaskMonitor_JobBegin()` and `TaskMonitor_JobEnd()`
+  around one job. The monitor reads `clock_gettime(CLOCK_THREAD_CPUTIME_ID)`. Every
+  FreeRTOS task is a POSIX thread, and this clock advances only while that thread is
+  running, so time lost to preemption is not counted. In a test, a task that burned
+  50 ms of CPU measured 50.0 ms even though 71 ms of wall time passed, because a
+  higher-priority task preempted it.
+- **Simulated job cost.** `simulate_cpu_work_ms(ms)` busy-waits until the calling thread
+  has used that much CPU time. The costs live in `include/app_config.h`:
+  Sensor 20 ms, Processing 80 ms, Communication 150 ms, Logging 80 ms. These give a
+  nominal load of 2% + 4% + 3% + 0.8% = 9.8% when both times are simulated.
+- **CPU utilization.** Total job runtime divided by real elapsed time
+  (`CLOCK_MONOTONIC`) since monitoring began. Both numbers are real time, so the
+  ratio is not distorted by the simulated clock running slower than real time.
+- **Deadline misses.** The deadline equals the period. A miss is recorded when
+  `xTaskDelayUntil()` reports that the wake-up time had already passed.
+- **Clock ratio.** The report also prints simulated time divided by real time. In
+  our runs it was between 0.87 and 0.92.
+
+Criticality values (1 to 5): Sensor 5, Communication 5, Processing 3, Logging 1.
+
+Example report from `docs/milestone_reports/m3_trace.txt`:
+
+    ===== SYSTEM STATUS @ 25000 ms =====
+    Task             Period   Jobs AvgRun(ms)  Misses   CPU(%)
+    Sensor           1000 ms     25       20.1       0     1.75
+    Processing       2000 ms     13       80.1       0     3.63
+    Communication    5000 ms      5      120.0       0     2.09
+    Logging         10000 ms      3       80.0       0     0.84
+    Total CPU (4 tasks): 8.31 %   simulated/real clock ratio: 0.872
+
+Known limitations:
+
+- Average runtime counts empty wake-ups (for example Communication at time 0, which
+  finds nothing to send), so it approaches the true cost slowly. Total runtime and
+  CPU utilization are not affected.
+- The Monitor task's own CPU use is not included in the totals.
+- Runtimes are CPU time on the host machine, so absolute CPU figures depend on the
+  host. The configured costs are what make runs comparable.
