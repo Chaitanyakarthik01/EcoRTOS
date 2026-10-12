@@ -23,7 +23,7 @@ void SensorTask(void *pvParameters)
     {
         SensorData sample;
 
-        simulate_cpu_work(SENSOR_WORK_ITERATIONS);
+        simulate_cpu_work_ms(SENSOR_WORK_MS);
 
         sample.sequence     = sequence++;
         sample.timestamp_ms = (uint32_t)(xTaskGetTickCount() * portTICK_PERIOD_MS);

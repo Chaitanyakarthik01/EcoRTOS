@@ -35,4 +35,12 @@
 #define PROCESSING_AVG_WINDOW         5        /* moving average over last N samples */
 #define ALARM_TEMPERATURE_C           26.5f    /* alarm when a sample exceeds this    */
 
+
+/* Simulated CPU cost per job, in milliseconds of CPU time (used by simulate_cpu_work_ms).
+ * Chosen so CPU load is realistic: Sensor 2%, Processing 4%, Communication 3%, Logging 0.8%. */
+#define SENSOR_WORK_MS                 20
+#define PROCESSING_WORK_MS             80
+#define COMMUNICATION_WORK_MS         150
+#define LOGGING_WORK_MS                80
+
 #endif

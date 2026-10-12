@@ -20,7 +20,7 @@ void LoggingTask(void *pvParameters)
 
     for (;;)
     {
-        simulate_cpu_work(LOGGING_WORK_ITERATIONS);   /* cost of writing the record */
+        simulate_cpu_work_ms(LOGGING_WORK_MS);   /* cost of writing the record */
         recordNumber++;
 
         printf("[%6lu ms] Logging       : record #%lu uptime=%lu s sensorQ=%lu/%d processedQ=%lu/%d\n",

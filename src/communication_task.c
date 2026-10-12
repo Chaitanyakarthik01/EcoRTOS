@@ -44,7 +44,7 @@ void CommunicationTask(void *pvParameters)
 
         if (summaries > 0)
         {
-            simulate_cpu_work(COMMUNICATION_WORK_ITERATIONS);   /* radio / protocol cost */
+            simulate_cpu_work_ms(COMMUNICATION_WORK_MS);   /* radio / protocol cost */
             packetsSent++;
 
             printf("[%6lu ms] Communication : TX packet #%lu seq=%lu..%lu summaries=%lu samples=%lu alarms=%lu last_avg=%.2f\n",

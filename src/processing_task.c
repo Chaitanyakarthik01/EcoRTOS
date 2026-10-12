@@ -60,7 +60,7 @@ void ProcessingTask(void *pvParameters)
         {
             float sum = 0.0f;
 
-            simulate_cpu_work(PROCESSING_WORK_ITERATIONS);   /* one job per wake-up */
+            simulate_cpu_work_ms(PROCESSING_WORK_MS);   /* one job per wake-up */
 
             for (uint32_t i = 0; i < windowCount; i++) { sum += window[i]; }
 
