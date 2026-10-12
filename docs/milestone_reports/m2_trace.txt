@@ -1,0 +1,53 @@
+
+=== EcoRTOS Simulation (M2) ===
+[     0 ms] Communication : nothing to transmit
+[     1 ms] Sensor        : seq=0 temp=25.0 C humidity=60 %
+[     2 ms] Processing    : seq=0..0 n=1 avg=25.00 min=25.0 max=25.0 alarm=no
+[     2 ms] Logging       : record #1 uptime=0 s sensorQ=0/16 processedQ=1/8
+[  1001 ms] Sensor        : seq=1 temp=25.2 C humidity=61 %
+[  2001 ms] Sensor        : seq=2 temp=25.4 C humidity=62 %
+[  2002 ms] Processing    : seq=1..2 n=2 avg=25.20 min=25.2 max=25.4 alarm=no
+[  3001 ms] Sensor        : seq=3 temp=25.6 C humidity=63 %
+[  4001 ms] Sensor        : seq=4 temp=25.8 C humidity=64 %
+[  4003 ms] Processing    : seq=3..4 n=2 avg=25.40 min=25.6 max=25.8 alarm=no
+[  5000 ms] Communication : TX packet #1 seq=0..4 summaries=3 samples=5 alarms=0 last_avg=25.40
+[  5001 ms] Sensor        : seq=5 temp=26.0 C humidity=60 %
+[  6001 ms] Sensor        : seq=6 temp=26.2 C humidity=61 %
+[  6002 ms] Processing    : seq=5..6 n=2 avg=25.80 min=26.0 max=26.2 alarm=no
+[  7001 ms] Sensor        : seq=7 temp=26.4 C humidity=62 %
+[  8001 ms] Sensor        : seq=8 temp=26.6 C humidity=63 %
+[  8002 ms] Processing    : seq=7..8 n=2 avg=26.20 min=26.4 max=26.6 alarm=YES
+[  9001 ms] Sensor        : seq=9 temp=26.8 C humidity=64 %
+[ 10000 ms] Communication : TX packet #2 seq=5..8 summaries=2 samples=4 alarms=1 last_avg=26.20
+[ 10001 ms] Sensor        : seq=10 temp=25.0 C humidity=60 %
+[ 10002 ms] Processing    : seq=9..10 n=2 avg=26.20 min=25.0 max=26.8 alarm=YES
+[ 10002 ms] Logging       : record #2 uptime=10 s sensorQ=0/16 processedQ=1/8
+[ 11001 ms] Sensor        : seq=11 temp=25.2 C humidity=61 %
+[ 12001 ms] Sensor        : seq=12 temp=25.4 C humidity=62 %
+[ 12002 ms] Processing    : seq=11..12 n=2 avg=25.80 min=25.2 max=25.4 alarm=no
+[ 13001 ms] Sensor        : seq=13 temp=25.6 C humidity=63 %
+[ 14001 ms] Sensor        : seq=14 temp=25.8 C humidity=64 %
+[ 14002 ms] Processing    : seq=13..14 n=2 avg=25.40 min=25.6 max=25.8 alarm=no
+[ 15000 ms] Communication : TX packet #3 seq=9..14 summaries=3 samples=6 alarms=1 last_avg=25.40
+[ 15001 ms] Sensor        : seq=15 temp=26.0 C humidity=60 %
+[ 16001 ms] Sensor        : seq=16 temp=26.2 C humidity=61 %
+[ 16002 ms] Processing    : seq=15..16 n=2 avg=25.80 min=26.0 max=26.2 alarm=no
+[ 17001 ms] Sensor        : seq=17 temp=26.4 C humidity=62 %
+[ 18001 ms] Sensor        : seq=18 temp=26.6 C humidity=63 %
+[ 18002 ms] Processing    : seq=17..18 n=2 avg=26.20 min=26.4 max=26.6 alarm=YES
+[ 19001 ms] Sensor        : seq=19 temp=26.8 C humidity=64 %
+[ 20000 ms] Communication : TX packet #4 seq=15..18 summaries=2 samples=4 alarms=1 last_avg=26.20
+[ 20001 ms] Sensor        : seq=20 temp=25.0 C humidity=60 %
+[ 20002 ms] Processing    : seq=19..20 n=2 avg=26.20 min=25.0 max=26.8 alarm=YES
+[ 20002 ms] Logging       : record #3 uptime=20 s sensorQ=0/16 processedQ=1/8
+[ 21001 ms] Sensor        : seq=21 temp=25.2 C humidity=61 %
+[ 22001 ms] Sensor        : seq=22 temp=25.4 C humidity=62 %
+[ 22002 ms] Processing    : seq=21..22 n=2 avg=25.80 min=25.2 max=25.4 alarm=no
+[ 23001 ms] Sensor        : seq=23 temp=25.6 C humidity=63 %
+[ 24001 ms] Sensor        : seq=24 temp=25.8 C humidity=64 %
+[ 24002 ms] Processing    : seq=23..24 n=2 avg=25.40 min=25.6 max=25.8 alarm=no
+[ 25000 ms] Communication : TX packet #5 seq=19..24 summaries=3 samples=6 alarms=1 last_avg=25.40
+[ 25001 ms] Sensor        : seq=25 temp=26.0 C humidity=60 %
+[ 26001 ms] Sensor        : seq=26 temp=26.2 C humidity=61 %
+[ 26002 ms] Processing    : seq=25..26 n=2 avg=25.80 min=26.0 max=26.2 alarm=no
+[ 27001 ms] Sensor        : seq=27 temp=26.4 C humidity=62 %

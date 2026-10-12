@@ -6,7 +6,7 @@ implemented as a simulation on the FreeRTOS POSIX port (no physical hardware).
 ## Status
 
 - [x] M1 - FreeRTOS foundation: four periodic tasks, priorities, simulated CPU work
-- [ ] M2 - Sensor-node workload and queues
+- [x] M2 - Sensor-node pipeline: Sensor -> Processing -> Communication via queues, diagnostic Logging
 - [ ] M3 - Task monitoring
 - [ ] M4 - Energy and battery model
 - [ ] M5 - Energy-aware scheduler
@@ -81,3 +81,37 @@ simulated ticks, never wall-clock time. The exact ratio will be measured in M3.
     plots/        generated figures
     tests/        tests
     docs/         milestone reports and final report
+
+## M2 sensor-node pipeline
+
+Data flow:
+
+    Sensor --[sensorQueue]--> Processing --[processedQueue]--> Communication
+    Logging runs independently and reports queue fill levels.
+
+| Task          | Period | Priority | What it does                                                     |
+|---------------|--------|----------|------------------------------------------------------------------|
+| Communication | 5 s    | 4        | Drains processedQueue, sends one batched simulated packet         |
+| Sensor        | 1 s    | 3        | Creates a reading (seq, time, temperature, humidity), queues it   |
+| Processing    | 2 s    | 2        | Drains sensorQueue, moving average, min/max, threshold alarm      |
+| Logging       | 10 s   | 1        | Records uptime and queue occupancy                                |
+
+Queues: sensorQueue holds 16 `SensorData` records and processedQueue holds 8
+`ProcessedData` summaries (set in `include/app_config.h`).
+
+Design notes:
+
+- Tasks never block on queues. A producer that finds a queue full drops the item
+  and counts it; a consumer drains whatever is waiting at its own period.
+- Processing wakes on its own 2 s period instead of waiting on the queue, so its
+  rate is controlled by the scheduler and can later be changed by the energy manager.
+- The moving average covers the last 5 samples (PROCESSING_AVG_WINDOW), so it can
+  lag behind the batch minimum and maximum.
+- The alarm threshold is 26.5 C (ALARM_TEMPERATURE_C).
+- Sensor values are deterministic (a repeating 10-sample pattern), so every
+  policy later sees the same workload.
+- Each job does one fixed block of simulated CPU work; costs are placeholders
+  until the energy model is calibrated.
+
+A 32 s trace is saved in `docs/milestone_reports/m2_trace.txt`. It shows
+contiguous sequence numbers across packets (no lost samples) and no queue overflow.
