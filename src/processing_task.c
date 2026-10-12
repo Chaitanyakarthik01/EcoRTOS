@@ -1,23 +1,92 @@
-/* src/processing_task.c - M1 version: periodic task with simulated CPU work */
+/* src/processing_task.c - M2 version: drains sensorQueue every period and summarises the batch */
 #include <stdio.h>
+#include <float.h>
 #include "FreeRTOS.h"
 #include "task.h"
+#include "queue.h"
 
 #include "app_config.h"
 #include "sim_work.h"
+#include "sensor_task.h"
+#include "processing_task.h"
+
+/* Created in main.c */
+extern QueueHandle_t sensorQueue;      /* Sensor     -> Processing    */
+extern QueueHandle_t processedQueue;   /* Processing -> Communication */
 
 void ProcessingTask(void *pvParameters)
 {
     TickType_t lastWakeTime = xTaskGetTickCount();
 
+    float    window[PROCESSING_AVG_WINDOW] = { 0 };   /* ring buffer of recent temperatures */
+    uint32_t windowIndex = 0;
+    uint32_t windowCount = 0;
+    uint32_t dropped     = 0;
+
     (void) pvParameters;
 
     for (;;)
     {
-        simulate_cpu_work(PROCESSING_WORK_ITERATIONS);
+        SensorData    sample;
+        ProcessedData result;
+        uint32_t      count = 0;
 
-        printf("[%6lu ms] Processing    : processing data\n",
-               (unsigned long)(xTaskGetTickCount() * portTICK_PERIOD_MS));
+        result.first_sequence = 0;
+        result.last_sequence  = 0;
+        result.min_temperature = FLT_MAX;
+        result.max_temperature = -FLT_MAX;
+        result.alarm = 0;
+
+        /* Drain everything that arrived since the last wake-up (non-blocking) */
+        while (xQueueReceive(sensorQueue, &sample, 0) == pdPASS)
+        {
+            if (count == 0)
+            {
+                result.first_sequence = sample.sequence;
+            }
+            result.last_sequence = sample.sequence;
+            count++;
+
+            if (sample.temperature < result.min_temperature) { result.min_temperature = sample.temperature; }
+            if (sample.temperature > result.max_temperature) { result.max_temperature = sample.temperature; }
+            if (sample.temperature > ALARM_TEMPERATURE_C)    { result.alarm = 1; }
+
+            window[windowIndex] = sample.temperature;
+            windowIndex = (windowIndex + 1) % PROCESSING_AVG_WINDOW;
+            if (windowCount < PROCESSING_AVG_WINDOW) { windowCount++; }
+        }
+
+        if (count > 0)
+        {
+            float sum = 0.0f;
+
+            simulate_cpu_work(PROCESSING_WORK_ITERATIONS);   /* one job per wake-up */
+
+            for (uint32_t i = 0; i < windowCount; i++) { sum += window[i]; }
+
+            result.sample_count   = count;
+            result.moving_average = sum / (float)windowCount;
+
+            printf("[%6lu ms] Processing    : seq=%lu..%lu n=%lu avg=%.2f min=%.1f max=%.1f alarm=%s\n",
+                   (unsigned long)(xTaskGetTickCount() * portTICK_PERIOD_MS),
+                   (unsigned long)result.first_sequence, (unsigned long)result.last_sequence,
+                   (unsigned long)count, result.moving_average,
+                   result.min_temperature, result.max_temperature,
+                   result.alarm ? "YES" : "no");
+
+            if (xQueueSend(processedQueue, &result, 0) != pdPASS)
+            {
+                dropped++;
+                printf("[%6lu ms] Processing    : processedQueue full, summary dropped (total=%lu)\n",
+                       (unsigned long)(xTaskGetTickCount() * portTICK_PERIOD_MS),
+                       (unsigned long)dropped);
+            }
+        }
+        else
+        {
+            printf("[%6lu ms] Processing    : no new samples\n",
+                   (unsigned long)(xTaskGetTickCount() * portTICK_PERIOD_MS));
+        }
 
         (void) xTaskDelayUntil(&lastWakeTime, pdMS_TO_TICKS(PROCESSING_PERIOD_MS));
     }

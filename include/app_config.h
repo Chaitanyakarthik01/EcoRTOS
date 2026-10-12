@@ -30,4 +30,9 @@
 /* Simulation duration for one experiment (seconds) */
 #define EXPERIMENT_DURATION_SEC       300
 
+
+/* Processing parameters */
+#define PROCESSING_AVG_WINDOW         5        /* moving average over last N samples */
+#define ALARM_TEMPERATURE_C           26.5f    /* alarm when a sample exceeds this    */
+
 #endif
