@@ -1,5 +1,7 @@
 /* src/main.c - creates the queues and the four sensor-node tasks, starts the scheduler */
 #include <stdio.h>
+#include <stdlib.h>
+#include <string.h>
 #include "FreeRTOS.h"
 #include "task.h"
 #include "queue.h"
@@ -8,6 +10,8 @@
 #include "sensor_task.h"
 #include "processing_task.h"
 #include "task_monitor.h"
+#include "energy_model.h"
+#include "experiment_log.h"
 
 extern void CommunicationTask(void *pvParameters);
 extern void LoggingTask(void *pvParameters);
@@ -26,13 +30,35 @@ static int create_task(TaskFunction_t fn, const char *name, UBaseType_t priority
     return 1;
 }
 
-int main(void)
+int main(int argc, char **argv)
 {
+    const char *csvPath = NULL;
+    uint32_t    maxDurationSec = 0;
+
+    for (int i = 1; i < argc; i++)
+    {
+        if (strcmp(argv[i], "--csv") == 0 && i + 1 < argc)
+        {
+            csvPath = argv[++i];
+        }
+        else if (strcmp(argv[i], "--duration") == 0 && i + 1 < argc)
+        {
+            maxDurationSec = (uint32_t)atoi(argv[++i]);
+        }
+        else
+        {
+            printf("Usage: %s [--csv file.csv] [--duration seconds]\n", argv[0]);
+            return 1;
+        }
+    }
+
     setvbuf(stdout, NULL, _IOLBF, 0);   /* line-buffered: output survives pipes and Ctrl+C */
 
     printf("\n=== EcoRTOS Simulation (M3) ===\n");
 
     TaskMonitor_Init();
+    EnergyModel_Init();
+    ExperimentLog_Init(csvPath, maxDurationSec);
 
     sensorQueue    = xQueueCreate(SENSOR_QUEUE_LENGTH,    sizeof(SensorData));
     processedQueue = xQueueCreate(PROCESSED_QUEUE_LENGTH, sizeof(ProcessedData));
@@ -47,7 +73,8 @@ int main(void)
         !create_task(ProcessingTask,    "Processing",    PROCESSING_PRIORITY)    ||
         !create_task(CommunicationTask, "Communication", COMMUNICATION_PRIORITY) ||
         !create_task(LoggingTask,       "Logging",       LOGGING_PRIORITY)       ||
-        !create_task(TaskMonitor,       "Monitor",       MONITOR_PRIORITY))
+        !create_task(TaskMonitor,       "Monitor",       MONITOR_PRIORITY)       ||
+        !create_task(ExperimentLogTask, "ExpLog",        LOGGER_PRIORITY))
     {
         return 1;
     }

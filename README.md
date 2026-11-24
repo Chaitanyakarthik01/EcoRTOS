@@ -8,7 +8,7 @@ implemented as a simulation on the FreeRTOS POSIX port (no physical hardware).
 - [x] M1 - FreeRTOS foundation: four periodic tasks, priorities, simulated CPU work
 - [x] M2 - Sensor-node pipeline: Sensor -> Processing -> Communication via queues, diagnostic Logging
 - [x] M3 - Task monitoring: TaskInfo records, measured runtime, CPU utilization, status report
-- [ ] M4 - Energy and battery model
+- [x] M4 - Energy and battery model: activity-based energy, simulated battery, four energy states, baseline experiment
 - [ ] M5 - Energy-aware scheduler
 - [ ] M6 - Adaptive energy policy
 - [ ] M7 - Experimental evaluation
@@ -164,3 +164,93 @@ Known limitations:
 - The Monitor task's own CPU use is not included in the totals.
 - Runtimes are CPU time on the host machine, so absolute CPU figures depend on the
   host. The configured costs are what make runs comparable.
+
+## M4 energy model and baseline experiment
+
+Energy is simulated in abstract units (power in units per second, energy = power x
+time). The numbers are not claims about a real processor. All values are set in
+`include/app_config.h`.
+
+| Parameter          | Value | Meaning                                         |
+|--------------------|-------|-------------------------------------------------|
+| CPU_ACTIVE_POWER   | 100   | CPU while running a job                         |
+| CPU_IDLE_POWER     | 20    | CPU while idle, drawn all the time              |
+| SENSOR_POWER       | 30    | extra, while the sensor is sampling             |
+| RADIO_POWER        | 150   | extra, while the radio is transmitting          |
+| LOGGING_POWER      | 20    | extra, while a log record is written            |
+| BATTERY_CAPACITY   | 10000 | energy units in a full battery                  |
+
+Where the values come from: the power values and the energy-state thresholds are
+those given in the project handout. The battery capacity (10000 units) and the
+2-point hysteresis are my own choices; the capacity was picked so that the
+baseline drains the battery in about five minutes and passes through all four
+energy states. Running the CPU costs several times more than letting it idle
+(100 versus 20), which is the reason a task that runs less often saves energy.
+The radio is the most expensive part (150), reflecting the usual ordering on
+sensor nodes where transmitting costs more than computing.
+
+How energy is charged:
+
+- Idle energy: CPU_IDLE_POWER x elapsed simulated time (ticks), charged all the time.
+- Job energy: (CPU_ACTIVE_POWER - CPU_IDLE_POWER + device power) x the job's
+  declared cost, charged when a task finishes its work. A wake-up that finds
+  nothing to do costs nothing.
+
+| Task          | Declared cost | Extra power (units/s) | Energy per job | Per second |
+|---------------|---------------|-----------------------|----------------|------------|
+| Sensor        | 20 ms         | 80 + 30 = 110         | 2.2            | 2.2        |
+| Processing    | 80 ms         | 80                    | 6.4            | 3.2        |
+| Communication | 150 ms        | 80 + 150 = 230        | 34.5           | 6.9        |
+| Logging       | 80 ms         | 80 + 20 = 100         | 8.0            | 0.8        |
+
+With 20 units/s of idle power, the baseline averages about 33.1 units/s. The
+radio is only 3% of CPU time but about 21% of all energy.
+
+Battery: Battery_new = Battery_old - energy consumed; the percentage is the
+remaining units divided by the capacity. Energy is computed from declared costs
+and simulated ticks, not from measured CPU time, so results are identical from
+run to run and do not depend on the speed of the host computer.
+
+Energy states (with a 2-point hysteresis):
+
+| State         | Battery level | Intent                            |
+|---------------|---------------|-----------------------------------|
+| NORMAL        | above 60%     | normal operation                  |
+| ENERGY SAVING | 30 to 60%     | reduce low-priority activity      |
+| LOW POWER     | 10 to 30%     | aggressive savings                |
+| CRITICAL      | below 10%     | preserve essential functions      |
+
+A worse state is entered immediately. A better state is entered only when the
+battery is more than 2 points above the threshold, so the mode does not flip
+back and forth near a boundary.
+
+Running an experiment:
+
+    make
+    ./build/ecortos --csv data/baseline.csv > experiments/baseline/baseline_run.txt
+
+Options: `--csv file` writes one row per simulated second; `--duration seconds`
+sets a maximum length. Without `--duration` the run ends when the battery is
+depleted. The CSV columns are time_s, battery_pct, energy_consumed, mode and the
+job counts, deadline misses and total CPU percentage.
+
+Baseline result (fixed priorities and periods, no adaptation):
+
+| Measure               | Value                                         |
+|-----------------------|-----------------------------------------------|
+| Battery lifetime      | 303 s simulated                               |
+| Energy consumed       | 10017.4 units (the last job crosses zero)     |
+| Entered ENERGY SAVING | 121 s (59.91%)                                |
+| Entered LOW POWER     | 212 s (29.90%)                                |
+| Entered CRITICAL      | 273 s (9.76%)                                 |
+| Jobs S / P / C / L    | 303 / 152 / 60 / 31                           |
+| Deadline misses       | 0                                             |
+| Average CPU           | 8.50%                                         |
+
+Data: `data/baseline.csv`; console output: `experiments/baseline/baseline_run.txt`.
+
+Limitations:
+
+- A Processing job costs the same whatever the batch size.
+- The monitor and the experiment logger are not charged to the energy model.
+- The battery never recharges; the units are not mAh.

@@ -7,6 +7,7 @@
 #include "app_config.h"
 #include "sim_work.h"
 #include "task_monitor.h"
+#include "energy_model.h"
 
 /* Created in main.c */
 extern QueueHandle_t sensorQueue;      /* Sensor     -> Processing    */
@@ -24,6 +25,7 @@ void LoggingTask(void *pvParameters)
         TaskMonitor_JobBegin(TASK_LOGGING);
 
         simulate_cpu_work_ms(LOGGING_WORK_MS);   /* cost of writing the record */
+        EnergyModel_ChargeJob(TASK_LOGGING);
         recordNumber++;
 
         printf("[%6lu ms] Logging       : record #%lu uptime=%lu s sensorQ=%lu/%d processedQ=%lu/%d\n",

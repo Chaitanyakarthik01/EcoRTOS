@@ -54,4 +54,26 @@
 #define MONITOR_PERIOD_MS           5000
 #define MONITOR_PRIORITY               5
 
+
+/* Energy model: simulation units, not real hardware figures.
+ * Power is in units per second; energy = power x time. */
+#define CPU_ACTIVE_POWER           100.0   /* CPU while running a job                */
+#define CPU_IDLE_POWER              20.0   /* CPU while idle (always drawn)          */
+#define SENSOR_POWER                30.0   /* extra, while the sensor is sampling    */
+#define RADIO_POWER                150.0   /* extra, while the radio is transmitting */
+#define LOGGING_POWER               20.0   /* extra, while a log record is written   */
+
+/* Battery */
+#define BATTERY_CAPACITY_UNITS   10000.0   /* energy units in a full battery         */
+
+/* Energy states: battery percentage thresholds */
+#define BATTERY_NORMAL_ABOVE        60.0   /* NORMAL        : above 60%              */
+#define BATTERY_SAVING_ABOVE        30.0   /* ENERGY SAVING : 30 to 60%              */
+#define BATTERY_LOW_ABOVE           10.0   /* LOW POWER     : 10 to 30%; CRITICAL below */
+#define BATTERY_HYSTERESIS           2.0   /* percentage points, avoids rapid switching */
+
+/* Experiment logger: writes one CSV row per period and ends the run */
+#define LOGGER_PERIOD_MS            1000
+#define LOGGER_PRIORITY                6
+
 #endif

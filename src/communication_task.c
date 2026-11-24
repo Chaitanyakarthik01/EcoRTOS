@@ -7,6 +7,7 @@
 #include "app_config.h"
 #include "sim_work.h"
 #include "task_monitor.h"
+#include "energy_model.h"
 #include "processing_task.h"
 
 /* Created in main.c: Processing -> Communication */
@@ -48,6 +49,7 @@ void CommunicationTask(void *pvParameters)
         if (summaries > 0)
         {
             simulate_cpu_work_ms(COMMUNICATION_WORK_MS);   /* radio / protocol cost */
+            EnergyModel_ChargeJob(TASK_COMMUNICATION);
             packetsSent++;
 
             printf("[%6lu ms] Communication : TX packet #%lu seq=%lu..%lu summaries=%lu samples=%lu alarms=%lu last_avg=%.2f\n",
@@ -59,6 +61,7 @@ void CommunicationTask(void *pvParameters)
         }
         else
         {
+            TaskMonitor_JobSkip(TASK_COMMUNICATION);   /* empty wake-up: not counted as a job */
             printf("[%6lu ms] Communication : nothing to transmit\n",
                    (unsigned long)(xTaskGetTickCount() * portTICK_PERIOD_MS));
         }

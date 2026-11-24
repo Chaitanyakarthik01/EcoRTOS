@@ -14,7 +14,7 @@ KERNEL_SRC = $(FREERTOS_DIR)/tasks.c \
 APP_SRC = $(wildcard src/*.c)
 
 INCLUDES = -Iinclude -I$(FREERTOS_DIR)/include -I$(PORT_DIR) -I$(PORT_DIR)/utils
-CFLAGS   = -std=gnu11 -Wall -Wextra -O1 -ggdb3 $(INCLUDES) -DprojCOVERAGE_TEST=0
+CFLAGS   = -std=gnu11 -Wall -Wextra -O1 -ggdb3 $(INCLUDES) -DprojCOVERAGE_TEST=0 -MMD -MP
 LDFLAGS  = -pthread
 
 OBJS = $(patsubst %.c,$(BUILD)/%.o,$(notdir $(APP_SRC) $(KERNEL_SRC)))
@@ -37,5 +37,8 @@ run: all
 
 clean:
 	rm -rf $(BUILD)
+
+# Rebuild a source file when any header it includes changes
+-include $(OBJS:.o=.d)
 
 .PHONY: all run clean

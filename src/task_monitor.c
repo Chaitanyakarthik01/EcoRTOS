@@ -7,9 +7,11 @@
 #include "app_config.h"
 #include "sim_work.h"
 #include "task_monitor.h"
+#include "energy_model.h"
 
 static TaskInfo  tasks[TASK_COUNT];
 static uint64_t  jobStartCpuUs[TASK_COUNT];   /* thread CPU clock at the start of the current job */
+static int       jobSkipped[TASK_COUNT];      /* 1 = this wake-up did no work, do not count it  */
 static uint64_t  startRealUs;                 /* real (monotonic) time when monitoring began      */
 static TickType_t startTick;                  /* FreeRTOS tick count when monitoring began        */
 
@@ -44,8 +46,19 @@ void TaskMonitor_JobEnd(TaskId id)
 {
     uint64_t used = thread_cpu_time_us() - jobStartCpuUs[id];
 
+    if (jobSkipped[id])
+    {
+        jobSkipped[id] = 0;   /* empty wake-up: not counted as a job */
+        return;
+    }
+
     tasks[id].total_runtime_us += used;
     tasks[id].executions++;
+}
+
+void TaskMonitor_JobSkip(TaskId id)
+{
+    jobSkipped[id] = 1;
 }
 
 void TaskMonitor_WaitNextPeriod(TaskId id, TickType_t *lastWakeTime)
@@ -64,6 +77,21 @@ void TaskMonitor_WaitNextPeriod(TaskId id, TickType_t *lastWakeTime)
 const TaskInfo *TaskMonitor_Get(TaskId id)
 {
     return &tasks[id];
+}
+
+double TaskMonitor_TotalCpuPercent(void)
+{
+    uint64_t elapsedRealUs = monotonic_us() - startRealUs;
+    uint64_t runtimeUs     = 0;
+
+    if (elapsedRealUs == 0) { return 0.0; }
+
+    for (int i = 0; i < TASK_COUNT; i++)
+    {
+        runtimeUs += tasks[i].total_runtime_us;
+    }
+
+    return 100.0 * (double)runtimeUs / (double)elapsedRealUs;
 }
 
 void TaskMonitor(void *pvParameters)
@@ -106,7 +134,10 @@ void TaskMonitor(void *pvParameters)
 
         printf("Total CPU (4 tasks): %.2f %%   simulated/real clock ratio: %.3f\n",
                totalCpu, (double)elapsedSimMs * 1000.0 / (double)elapsedRealUs);
-        printf("Battery: n/a (energy model arrives in M4)\n");
+        printf("Battery: %.1f %%   mode: %s   energy consumed: %.1f units\n",
+               EnergyModel_GetBattery(),
+               EnergyModel_ModeName(EnergyModel_GetMode()),
+               EnergyModel_GetConsumed());
 
         (void) xTaskDelayUntil(&lastWakeTime, pdMS_TO_TICKS(MONITOR_PERIOD_MS));
     }

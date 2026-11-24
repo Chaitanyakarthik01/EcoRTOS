@@ -1,0 +1,1107 @@
+
+=== EcoRTOS Simulation (M3) ===
+
+===== SYSTEM STATUS @ 1 ms =====
+Task             Period   Jobs AvgRun(ms)  Misses   CPU(%)
+Sensor           1000 ms      0        0.0       0     0.00
+Processing       2000 ms      0        0.0       0     0.00
+Communication    5000 ms      0        0.0       0     0.00
+Logging         10000 ms      0        0.0       0     0.00
+Total CPU (4 tasks): 0.00 %   simulated/real clock ratio: 0.216
+Battery: 100.0 %   mode: NORMAL   energy consumed: 0.0 units
+[     1 ms] Communication : nothing to transmit
+[    18 ms] Sensor        : seq=0 temp=25.0 C humidity=60 %
+[    88 ms] Processing    : seq=0..0 n=1 avg=25.00 min=25.0 max=25.0 alarm=no
+[   158 ms] Logging       : record #1 uptime=0 s sensorQ=0/16 processedQ=1/8
+[  1019 ms] Sensor        : seq=1 temp=25.2 C humidity=61 %
+[  2018 ms] Sensor        : seq=2 temp=25.4 C humidity=62 %
+[  2087 ms] Processing    : seq=1..2 n=2 avg=25.20 min=25.2 max=25.4 alarm=no
+[  3018 ms] Sensor        : seq=3 temp=25.6 C humidity=63 %
+[  4018 ms] Sensor        : seq=4 temp=25.8 C humidity=64 %
+[  4084 ms] Processing    : seq=3..4 n=2 avg=25.40 min=25.6 max=25.8 alarm=no
+
+===== SYSTEM STATUS @ 5001 ms =====
+Task             Period   Jobs AvgRun(ms)  Misses   CPU(%)
+Sensor           1000 ms      5       20.1       0     1.73
+Processing       2000 ms      3       80.1       0     4.13
+Communication    5000 ms      0        0.0       0     0.00
+Logging         10000 ms      1       80.0       0     1.38
+Total CPU (4 tasks): 7.24 %   simulated/real clock ratio: 0.860
+Battery: 98.6 %   mode: NORMAL   energy consumed: 138.2 units
+[  5129 ms] Communication : TX packet #1 seq=0..4 summaries=3 samples=5 alarms=0 last_avg=25.40
+[  5146 ms] Sensor        : seq=5 temp=26.0 C humidity=60 %
+[  6018 ms] Sensor        : seq=6 temp=26.2 C humidity=61 %
+[  6087 ms] Processing    : seq=5..6 n=2 avg=25.80 min=26.0 max=26.2 alarm=no
+[  7019 ms] Sensor        : seq=7 temp=26.4 C humidity=62 %
+[  8018 ms] Sensor        : seq=8 temp=26.6 C humidity=63 %
+[  8088 ms] Processing    : seq=7..8 n=2 avg=26.20 min=26.4 max=26.6 alarm=YES
+[  9018 ms] Sensor        : seq=9 temp=26.8 C humidity=64 %
+
+===== SYSTEM STATUS @ 10001 ms =====
+Task             Period   Jobs AvgRun(ms)  Misses   CPU(%)
+Sensor           1000 ms     10       20.1       0     1.71
+Processing       2000 ms      5       80.1       0     3.41
+Communication    5000 ms      1      150.1       0     1.28
+Logging         10000 ms      1       80.0       0     0.68
+Total CPU (4 tasks): 7.09 %   simulated/real clock ratio: 0.853
+Battery: 97.0 %   mode: NORMAL   energy consumed: 296.5 units
+[ 10130 ms] Communication : TX packet #2 seq=5..8 summaries=2 samples=4 alarms=1 last_avg=26.20
+[ 10147 ms] Sensor        : seq=10 temp=25.0 C humidity=60 %
+[ 10216 ms] Processing    : seq=9..10 n=2 avg=26.20 min=25.0 max=26.8 alarm=YES
+[ 10286 ms] Logging       : record #2 uptime=10 s sensorQ=0/16 processedQ=1/8
+[ 11018 ms] Sensor        : seq=11 temp=25.2 C humidity=61 %
+[ 12018 ms] Sensor        : seq=12 temp=25.4 C humidity=62 %
+[ 12086 ms] Processing    : seq=11..12 n=2 avg=25.80 min=25.2 max=25.4 alarm=no
+[ 13018 ms] Sensor        : seq=13 temp=25.6 C humidity=63 %
+[ 14018 ms] Sensor        : seq=14 temp=25.8 C humidity=64 %
+[ 14087 ms] Processing    : seq=13..14 n=2 avg=25.40 min=25.6 max=25.8 alarm=no
+
+===== SYSTEM STATUS @ 15001 ms =====
+Task             Period   Jobs AvgRun(ms)  Misses   CPU(%)
+Sensor           1000 ms     15       20.1       0     1.72
+Processing       2000 ms      8       80.1       0     3.66
+Communication    5000 ms      2      150.1       0     1.71
+Logging         10000 ms      2       80.0       0     0.91
+Total CPU (4 tasks): 8.01 %   simulated/real clock ratio: 0.857
+Battery: 95.3 %   mode: NORMAL   energy consumed: 469.2 units
+[ 15132 ms] Communication : TX packet #3 seq=9..14 summaries=3 samples=6 alarms=1 last_avg=25.40
+[ 15149 ms] Sensor        : seq=15 temp=26.0 C humidity=60 %
+[ 16018 ms] Sensor        : seq=16 temp=26.2 C humidity=61 %
+[ 16087 ms] Processing    : seq=15..16 n=2 avg=25.80 min=26.0 max=26.2 alarm=no
+[ 17018 ms] Sensor        : seq=17 temp=26.4 C humidity=62 %
+[ 18019 ms] Sensor        : seq=18 temp=26.6 C humidity=63 %
+[ 18088 ms] Processing    : seq=17..18 n=2 avg=26.20 min=26.4 max=26.6 alarm=YES
+[ 19018 ms] Sensor        : seq=19 temp=26.8 C humidity=64 %
+
+===== SYSTEM STATUS @ 20001 ms =====
+Task             Period   Jobs AvgRun(ms)  Misses   CPU(%)
+Sensor           1000 ms     20       20.1       0     1.73
+Processing       2000 ms     10       80.1       0     3.45
+Communication    5000 ms      3      150.1       0     1.94
+Logging         10000 ms      2       80.0       0     0.69
+Total CPU (4 tasks): 7.80 %   simulated/real clock ratio: 0.861
+Battery: 93.7 %   mode: NORMAL   energy consumed: 627.5 units
+[ 20131 ms] Communication : TX packet #4 seq=15..18 summaries=2 samples=4 alarms=1 last_avg=26.20
+[ 20149 ms] Sensor        : seq=20 temp=25.0 C humidity=60 %
+[ 20219 ms] Processing    : seq=19..20 n=2 avg=26.20 min=25.0 max=26.8 alarm=YES
+[ 20290 ms] Logging       : record #3 uptime=20 s sensorQ=0/16 processedQ=1/8
+[ 21019 ms] Sensor        : seq=21 temp=25.2 C humidity=61 %
+[ 22018 ms] Sensor        : seq=22 temp=25.4 C humidity=62 %
+[ 22089 ms] Processing    : seq=21..22 n=2 avg=25.80 min=25.2 max=25.4 alarm=no
+[ 23018 ms] Sensor        : seq=23 temp=25.6 C humidity=63 %
+[ 24019 ms] Sensor        : seq=24 temp=25.8 C humidity=64 %
+[ 24088 ms] Processing    : seq=23..24 n=2 avg=25.40 min=25.6 max=25.8 alarm=no
+
+===== SYSTEM STATUS @ 25001 ms =====
+Task             Period   Jobs AvgRun(ms)  Misses   CPU(%)
+Sensor           1000 ms     25       20.1       0     1.73
+Processing       2000 ms     13       80.1       0     3.59
+Communication    5000 ms      4      150.1       0     2.07
+Logging         10000 ms      3       80.0       0     0.83
+Total CPU (4 tasks): 8.22 %   simulated/real clock ratio: 0.863
+Battery: 92.0 %   mode: NORMAL   energy consumed: 800.2 units
+[ 25132 ms] Communication : TX packet #5 seq=19..24 summaries=3 samples=6 alarms=1 last_avg=25.40
+[ 25150 ms] Sensor        : seq=25 temp=26.0 C humidity=60 %
+[ 26019 ms] Sensor        : seq=26 temp=26.2 C humidity=61 %
+[ 26088 ms] Processing    : seq=25..26 n=2 avg=25.80 min=26.0 max=26.2 alarm=no
+[ 27018 ms] Sensor        : seq=27 temp=26.4 C humidity=62 %
+[ 28019 ms] Sensor        : seq=28 temp=26.6 C humidity=63 %
+[ 28088 ms] Processing    : seq=27..28 n=2 avg=26.20 min=26.4 max=26.6 alarm=YES
+[ 29018 ms] Sensor        : seq=29 temp=26.8 C humidity=64 %
+
+===== SYSTEM STATUS @ 30001 ms =====
+Task             Period   Jobs AvgRun(ms)  Misses   CPU(%)
+Sensor           1000 ms     30       20.1       0     1.73
+Processing       2000 ms     15       80.1       0     3.45
+Communication    5000 ms      5      150.1       0     2.16
+Logging         10000 ms      3       80.0       0     0.69
+Total CPU (4 tasks): 8.03 %   simulated/real clock ratio: 0.862
+Battery: 90.4 %   mode: NORMAL   energy consumed: 958.5 units
+[ 30132 ms] Communication : TX packet #6 seq=25..28 summaries=2 samples=4 alarms=1 last_avg=26.20
+[ 30150 ms] Sensor        : seq=30 temp=25.0 C humidity=60 %
+[ 30219 ms] Processing    : seq=29..30 n=2 avg=26.20 min=25.0 max=26.8 alarm=YES
+[ 30288 ms] Logging       : record #4 uptime=30 s sensorQ=0/16 processedQ=1/8
+[ 31018 ms] Sensor        : seq=31 temp=25.2 C humidity=61 %
+[ 32018 ms] Sensor        : seq=32 temp=25.4 C humidity=62 %
+[ 32085 ms] Processing    : seq=31..32 n=2 avg=25.80 min=25.2 max=25.4 alarm=no
+[ 33018 ms] Sensor        : seq=33 temp=25.6 C humidity=63 %
+[ 34018 ms] Sensor        : seq=34 temp=25.8 C humidity=64 %
+[ 34087 ms] Processing    : seq=33..34 n=2 avg=25.40 min=25.6 max=25.8 alarm=no
+
+===== SYSTEM STATUS @ 35001 ms =====
+Task             Period   Jobs AvgRun(ms)  Misses   CPU(%)
+Sensor           1000 ms     35       20.1       0     1.72
+Processing       2000 ms     18       80.1       0     3.54
+Communication    5000 ms      6      150.1       0     2.21
+Logging         10000 ms      4       80.0       0     0.79
+Total CPU (4 tasks): 8.26 %   simulated/real clock ratio: 0.860
+Battery: 88.7 %   mode: NORMAL   energy consumed: 1131.2 units
+[ 35130 ms] Communication : TX packet #7 seq=29..34 summaries=3 samples=6 alarms=1 last_avg=25.40
+[ 35147 ms] Sensor        : seq=35 temp=26.0 C humidity=60 %
+[ 36018 ms] Sensor        : seq=36 temp=26.2 C humidity=61 %
+[ 36086 ms] Processing    : seq=35..36 n=2 avg=25.80 min=26.0 max=26.2 alarm=no
+[ 37018 ms] Sensor        : seq=37 temp=26.4 C humidity=62 %
+[ 38018 ms] Sensor        : seq=38 temp=26.6 C humidity=63 %
+[ 38088 ms] Processing    : seq=37..38 n=2 avg=26.20 min=26.4 max=26.6 alarm=YES
+[ 39018 ms] Sensor        : seq=39 temp=26.8 C humidity=64 %
+
+===== SYSTEM STATUS @ 40001 ms =====
+Task             Period   Jobs AvgRun(ms)  Misses   CPU(%)
+Sensor           1000 ms     40       20.1       0     1.72
+Processing       2000 ms     20       80.1       0     3.44
+Communication    5000 ms      7      150.1       0     2.26
+Logging         10000 ms      4       80.0       0     0.69
+Total CPU (4 tasks): 8.11 %   simulated/real clock ratio: 0.860
+Battery: 87.1 %   mode: NORMAL   energy consumed: 1289.5 units
+[ 40129 ms] Communication : TX packet #8 seq=35..38 summaries=2 samples=4 alarms=1 last_avg=26.20
+[ 40147 ms] Sensor        : seq=40 temp=25.0 C humidity=60 %
+[ 40215 ms] Processing    : seq=39..40 n=2 avg=26.20 min=25.0 max=26.8 alarm=YES
+[ 40284 ms] Logging       : record #5 uptime=40 s sensorQ=0/16 processedQ=1/8
+[ 41018 ms] Sensor        : seq=41 temp=25.2 C humidity=61 %
+[ 42018 ms] Sensor        : seq=42 temp=25.4 C humidity=62 %
+[ 42089 ms] Processing    : seq=41..42 n=2 avg=25.80 min=25.2 max=25.4 alarm=no
+[ 43018 ms] Sensor        : seq=43 temp=25.6 C humidity=63 %
+[ 44019 ms] Sensor        : seq=44 temp=25.8 C humidity=64 %
+[ 44088 ms] Processing    : seq=43..44 n=2 avg=25.40 min=25.6 max=25.8 alarm=no
+
+===== SYSTEM STATUS @ 45001 ms =====
+Task             Period   Jobs AvgRun(ms)  Misses   CPU(%)
+Sensor           1000 ms     45       20.1       0     1.73
+Processing       2000 ms     23       80.1       0     3.53
+Communication    5000 ms      8      150.1       0     2.30
+Logging         10000 ms      5       80.0       0     0.77
+Total CPU (4 tasks): 8.32 %   simulated/real clock ratio: 0.862
+Battery: 85.4 %   mode: NORMAL   energy consumed: 1462.2 units
+[ 45131 ms] Communication : TX packet #9 seq=39..44 summaries=3 samples=6 alarms=1 last_avg=25.40
+[ 45148 ms] Sensor        : seq=45 temp=26.0 C humidity=60 %
+[ 46018 ms] Sensor        : seq=46 temp=26.2 C humidity=61 %
+[ 46088 ms] Processing    : seq=45..46 n=2 avg=25.80 min=26.0 max=26.2 alarm=no
+[ 47018 ms] Sensor        : seq=47 temp=26.4 C humidity=62 %
+[ 48018 ms] Sensor        : seq=48 temp=26.6 C humidity=63 %
+[ 48085 ms] Processing    : seq=47..48 n=2 avg=26.20 min=26.4 max=26.6 alarm=YES
+[ 49018 ms] Sensor        : seq=49 temp=26.8 C humidity=64 %
+
+===== SYSTEM STATUS @ 50001 ms =====
+Task             Period   Jobs AvgRun(ms)  Misses   CPU(%)
+Sensor           1000 ms     50       20.1       0     1.73
+Processing       2000 ms     25       80.1       0     3.45
+Communication    5000 ms      9      150.1       0     2.33
+Logging         10000 ms      5       80.0       0     0.69
+Total CPU (4 tasks): 8.20 %   simulated/real clock ratio: 0.862
+Battery: 83.8 %   mode: NORMAL   energy consumed: 1620.5 units
+[ 50123 ms] Communication : TX packet #10 seq=45..48 summaries=2 samples=4 alarms=1 last_avg=26.20
+[ 50140 ms] Sensor        : seq=50 temp=25.0 C humidity=60 %
+[ 50209 ms] Processing    : seq=49..50 n=2 avg=26.20 min=25.0 max=26.8 alarm=YES
+[ 50277 ms] Logging       : record #6 uptime=50 s sensorQ=0/16 processedQ=1/8
+[ 51018 ms] Sensor        : seq=51 temp=25.2 C humidity=61 %
+[ 52018 ms] Sensor        : seq=52 temp=25.4 C humidity=62 %
+[ 52088 ms] Processing    : seq=51..52 n=2 avg=25.80 min=25.2 max=25.4 alarm=no
+[ 53018 ms] Sensor        : seq=53 temp=25.6 C humidity=63 %
+[ 54019 ms] Sensor        : seq=54 temp=25.8 C humidity=64 %
+[ 54088 ms] Processing    : seq=53..54 n=2 avg=25.40 min=25.6 max=25.8 alarm=no
+
+===== SYSTEM STATUS @ 55001 ms =====
+Task             Period   Jobs AvgRun(ms)  Misses   CPU(%)
+Sensor           1000 ms     55       20.1       0     1.73
+Processing       2000 ms     28       80.1       0     3.51
+Communication    5000 ms     10      150.1       0     2.35
+Logging         10000 ms      6       80.1       0     0.75
+Total CPU (4 tasks): 8.35 %   simulated/real clock ratio: 0.862
+Battery: 82.1 %   mode: NORMAL   energy consumed: 1793.2 units
+[ 55132 ms] Communication : TX packet #11 seq=49..54 summaries=3 samples=6 alarms=1 last_avg=25.40
+[ 55149 ms] Sensor        : seq=55 temp=26.0 C humidity=60 %
+[ 56018 ms] Sensor        : seq=56 temp=26.2 C humidity=61 %
+[ 56088 ms] Processing    : seq=55..56 n=2 avg=25.80 min=26.0 max=26.2 alarm=no
+[ 57018 ms] Sensor        : seq=57 temp=26.4 C humidity=62 %
+[ 58018 ms] Sensor        : seq=58 temp=26.6 C humidity=63 %
+[ 58086 ms] Processing    : seq=57..58 n=2 avg=26.20 min=26.4 max=26.6 alarm=YES
+[ 59018 ms] Sensor        : seq=59 temp=26.8 C humidity=64 %
+
+===== SYSTEM STATUS @ 60002 ms =====
+Task             Period   Jobs AvgRun(ms)  Misses   CPU(%)
+Sensor           1000 ms     60       20.1       0     1.73
+Processing       2000 ms     30       80.1       0     3.45
+Communication    5000 ms     11      150.1       0     2.37
+Logging         10000 ms      6       80.1       0     0.69
+Total CPU (4 tasks): 8.23 %   simulated/real clock ratio: 0.861
+Battery: 80.5 %   mode: NORMAL   energy consumed: 1951.5 units
+[ 60133 ms] Communication : TX packet #12 seq=55..58 summaries=2 samples=4 alarms=1 last_avg=26.20
+[ 60150 ms] Sensor        : seq=60 temp=25.0 C humidity=60 %
+[ 60219 ms] Processing    : seq=59..60 n=2 avg=26.20 min=25.0 max=26.8 alarm=YES
+[ 60285 ms] Logging       : record #7 uptime=60 s sensorQ=0/16 processedQ=1/8
+[ 61018 ms] Sensor        : seq=61 temp=25.2 C humidity=61 %
+[ 62018 ms] Sensor        : seq=62 temp=25.4 C humidity=62 %
+[ 62087 ms] Processing    : seq=61..62 n=2 avg=25.80 min=25.2 max=25.4 alarm=no
+[ 63018 ms] Sensor        : seq=63 temp=25.6 C humidity=63 %
+[ 64014 ms] Sensor        : seq=64 temp=25.8 C humidity=64 %
+[ 64088 ms] Processing    : seq=63..64 n=2 avg=25.40 min=25.6 max=25.8 alarm=no
+
+===== SYSTEM STATUS @ 65001 ms =====
+Task             Period   Jobs AvgRun(ms)  Misses   CPU(%)
+Sensor           1000 ms     65       20.1       0     1.73
+Processing       2000 ms     33       80.1       0     3.50
+Communication    5000 ms     12      150.1       0     2.38
+Logging         10000 ms      7       80.1       0     0.74
+Total CPU (4 tasks): 8.35 %   simulated/real clock ratio: 0.861
+Battery: 78.8 %   mode: NORMAL   energy consumed: 2124.2 units
+[ 65132 ms] Communication : TX packet #13 seq=59..64 summaries=3 samples=6 alarms=1 last_avg=25.40
+[ 65150 ms] Sensor        : seq=65 temp=26.0 C humidity=60 %
+[ 66019 ms] Sensor        : seq=66 temp=26.2 C humidity=61 %
+[ 66091 ms] Processing    : seq=65..66 n=2 avg=25.80 min=26.0 max=26.2 alarm=no
+[ 67018 ms] Sensor        : seq=67 temp=26.4 C humidity=62 %
+[ 68018 ms] Sensor        : seq=68 temp=26.6 C humidity=63 %
+[ 68089 ms] Processing    : seq=67..68 n=2 avg=26.20 min=26.4 max=26.6 alarm=YES
+[ 69018 ms] Sensor        : seq=69 temp=26.8 C humidity=64 %
+
+===== SYSTEM STATUS @ 70001 ms =====
+Task             Period   Jobs AvgRun(ms)  Misses   CPU(%)
+Sensor           1000 ms     70       20.1       0     1.73
+Processing       2000 ms     35       80.1       0     3.45
+Communication    5000 ms     13      150.1       0     2.40
+Logging         10000 ms      7       80.1       0     0.69
+Total CPU (4 tasks): 8.27 %   simulated/real clock ratio: 0.862
+Battery: 77.2 %   mode: NORMAL   energy consumed: 2282.5 units
+[ 70130 ms] Communication : TX packet #14 seq=65..68 summaries=2 samples=4 alarms=1 last_avg=26.20
+[ 70149 ms] Sensor        : seq=70 temp=25.0 C humidity=60 %
+[ 70217 ms] Processing    : seq=69..70 n=2 avg=26.20 min=25.0 max=26.8 alarm=YES
+[ 70286 ms] Logging       : record #8 uptime=70 s sensorQ=0/16 processedQ=1/8
+[ 71018 ms] Sensor        : seq=71 temp=25.2 C humidity=61 %
+[ 72019 ms] Sensor        : seq=72 temp=25.4 C humidity=62 %
+[ 72088 ms] Processing    : seq=71..72 n=2 avg=25.80 min=25.2 max=25.4 alarm=no
+[ 73018 ms] Sensor        : seq=73 temp=25.6 C humidity=63 %
+[ 74018 ms] Sensor        : seq=74 temp=25.8 C humidity=64 %
+[ 74087 ms] Processing    : seq=73..74 n=2 avg=25.40 min=25.6 max=25.8 alarm=no
+
+===== SYSTEM STATUS @ 75001 ms =====
+Task             Period   Jobs AvgRun(ms)  Misses   CPU(%)
+Sensor           1000 ms     75       20.1       0     1.73
+Processing       2000 ms     38       80.1       0     3.50
+Communication    5000 ms     14      150.1       0     2.42
+Logging         10000 ms      8       80.1       0     0.74
+Total CPU (4 tasks): 8.38 %   simulated/real clock ratio: 0.863
+Battery: 75.4 %   mode: NORMAL   energy consumed: 2455.2 units
+[ 75133 ms] Communication : TX packet #15 seq=69..74 summaries=3 samples=6 alarms=1 last_avg=25.40
+[ 75150 ms] Sensor        : seq=75 temp=26.0 C humidity=60 %
+[ 76018 ms] Sensor        : seq=76 temp=26.2 C humidity=61 %
+[ 76087 ms] Processing    : seq=75..76 n=2 avg=25.80 min=26.0 max=26.2 alarm=no
+[ 77018 ms] Sensor        : seq=77 temp=26.4 C humidity=62 %
+[ 78018 ms] Sensor        : seq=78 temp=26.6 C humidity=63 %
+[ 78086 ms] Processing    : seq=77..78 n=2 avg=26.20 min=26.4 max=26.6 alarm=YES
+[ 79018 ms] Sensor        : seq=79 temp=26.8 C humidity=64 %
+
+===== SYSTEM STATUS @ 80001 ms =====
+Task             Period   Jobs AvgRun(ms)  Misses   CPU(%)
+Sensor           1000 ms     80       20.1       0     1.73
+Processing       2000 ms     40       80.1       0     3.46
+Communication    5000 ms     15      150.1       0     2.43
+Logging         10000 ms      8       80.1       0     0.69
+Total CPU (4 tasks): 8.31 %   simulated/real clock ratio: 0.863
+Battery: 73.9 %   mode: NORMAL   energy consumed: 2613.6 units
+[ 80134 ms] Communication : TX packet #16 seq=75..78 summaries=2 samples=4 alarms=1 last_avg=26.20
+[ 80152 ms] Sensor        : seq=80 temp=25.0 C humidity=60 %
+[ 80222 ms] Processing    : seq=79..80 n=2 avg=26.20 min=25.0 max=26.8 alarm=YES
+[ 80290 ms] Logging       : record #9 uptime=80 s sensorQ=0/16 processedQ=1/8
+[ 81018 ms] Sensor        : seq=81 temp=25.2 C humidity=61 %
+[ 82018 ms] Sensor        : seq=82 temp=25.4 C humidity=62 %
+[ 82090 ms] Processing    : seq=81..82 n=2 avg=25.80 min=25.2 max=25.4 alarm=no
+[ 83018 ms] Sensor        : seq=83 temp=25.6 C humidity=63 %
+[ 84019 ms] Sensor        : seq=84 temp=25.8 C humidity=64 %
+[ 84086 ms] Processing    : seq=83..84 n=2 avg=25.40 min=25.6 max=25.8 alarm=no
+
+===== SYSTEM STATUS @ 85001 ms =====
+Task             Period   Jobs AvgRun(ms)  Misses   CPU(%)
+Sensor           1000 ms     85       20.1       0     1.73
+Processing       2000 ms     43       80.1       0     3.50
+Communication    5000 ms     16      150.1       0     2.44
+Logging         10000 ms      9       80.1       0     0.73
+Total CPU (4 tasks): 8.40 %   simulated/real clock ratio: 0.863
+Battery: 72.1 %   mode: NORMAL   energy consumed: 2786.2 units
+[ 85130 ms] Communication : TX packet #17 seq=79..84 summaries=3 samples=6 alarms=1 last_avg=25.40
+[ 85148 ms] Sensor        : seq=85 temp=26.0 C humidity=60 %
+[ 86018 ms] Sensor        : seq=86 temp=26.2 C humidity=61 %
+[ 86087 ms] Processing    : seq=85..86 n=2 avg=25.80 min=26.0 max=26.2 alarm=no
+[ 87019 ms] Sensor        : seq=87 temp=26.4 C humidity=62 %
+[ 88018 ms] Sensor        : seq=88 temp=26.6 C humidity=63 %
+[ 88088 ms] Processing    : seq=87..88 n=2 avg=26.20 min=26.4 max=26.6 alarm=YES
+[ 89017 ms] Sensor        : seq=89 temp=26.8 C humidity=64 %
+
+===== SYSTEM STATUS @ 90001 ms =====
+Task             Period   Jobs AvgRun(ms)  Misses   CPU(%)
+Sensor           1000 ms     90       20.1       0     1.73
+Processing       2000 ms     45       80.1       0     3.46
+Communication    5000 ms     17      150.1       0     2.45
+Logging         10000 ms      9       80.1       0     0.69
+Total CPU (4 tasks): 8.33 %   simulated/real clock ratio: 0.864
+Battery: 70.6 %   mode: NORMAL   energy consumed: 2944.5 units
+[ 90133 ms] Communication : TX packet #18 seq=85..88 summaries=2 samples=4 alarms=1 last_avg=26.20
+[ 90151 ms] Sensor        : seq=90 temp=25.0 C humidity=60 %
+[ 90222 ms] Processing    : seq=89..90 n=2 avg=26.20 min=25.0 max=26.8 alarm=YES
+[ 90292 ms] Logging       : record #10 uptime=90 s sensorQ=0/16 processedQ=1/8
+[ 91018 ms] Sensor        : seq=91 temp=25.2 C humidity=61 %
+[ 92018 ms] Sensor        : seq=92 temp=25.4 C humidity=62 %
+[ 92088 ms] Processing    : seq=91..92 n=2 avg=25.80 min=25.2 max=25.4 alarm=no
+[ 93018 ms] Sensor        : seq=93 temp=25.6 C humidity=63 %
+[ 94018 ms] Sensor        : seq=94 temp=25.8 C humidity=64 %
+[ 94087 ms] Processing    : seq=93..94 n=2 avg=25.40 min=25.6 max=25.8 alarm=no
+
+===== SYSTEM STATUS @ 95001 ms =====
+Task             Period   Jobs AvgRun(ms)  Misses   CPU(%)
+Sensor           1000 ms     95       20.1       0     1.73
+Processing       2000 ms     48       80.1       0     3.49
+Communication    5000 ms     18      150.1       0     2.46
+Logging         10000 ms     10       80.1       0     0.73
+Total CPU (4 tasks): 8.41 %   simulated/real clock ratio: 0.864
+Battery: 68.8 %   mode: NORMAL   energy consumed: 3117.2 units
+[ 95131 ms] Communication : TX packet #19 seq=89..94 summaries=3 samples=6 alarms=1 last_avg=25.40
+[ 95148 ms] Sensor        : seq=95 temp=26.0 C humidity=60 %
+[ 96018 ms] Sensor        : seq=96 temp=26.2 C humidity=61 %
+[ 96087 ms] Processing    : seq=95..96 n=2 avg=25.80 min=26.0 max=26.2 alarm=no
+[ 97018 ms] Sensor        : seq=97 temp=26.4 C humidity=62 %
+[ 98019 ms] Sensor        : seq=98 temp=26.6 C humidity=63 %
+[ 98089 ms] Processing    : seq=97..98 n=2 avg=26.20 min=26.4 max=26.6 alarm=YES
+[ 99019 ms] Sensor        : seq=99 temp=26.8 C humidity=64 %
+
+===== SYSTEM STATUS @ 100001 ms =====
+Task             Period   Jobs AvgRun(ms)  Misses   CPU(%)
+Sensor           1000 ms    100       20.1       0     1.73
+Processing       2000 ms     50       80.1       0     3.46
+Communication    5000 ms     19      150.1       0     2.47
+Logging         10000 ms     10       80.1       0     0.69
+Total CPU (4 tasks): 8.35 %   simulated/real clock ratio: 0.865
+Battery: 67.2 %   mode: NORMAL   energy consumed: 3275.5 units
+[100131 ms] Communication : TX packet #20 seq=95..98 summaries=2 samples=4 alarms=1 last_avg=26.20
+[100149 ms] Sensor        : seq=100 temp=25.0 C humidity=60 %
+[100218 ms] Processing    : seq=99..100 n=2 avg=26.20 min=25.0 max=26.8 alarm=YES
+[100290 ms] Logging       : record #11 uptime=100 s sensorQ=0/16 processedQ=1/8
+[101018 ms] Sensor        : seq=101 temp=25.2 C humidity=61 %
+[102018 ms] Sensor        : seq=102 temp=25.4 C humidity=62 %
+[102087 ms] Processing    : seq=101..102 n=2 avg=25.80 min=25.2 max=25.4 alarm=no
+[103018 ms] Sensor        : seq=103 temp=25.6 C humidity=63 %
+[104018 ms] Sensor        : seq=104 temp=25.8 C humidity=64 %
+[104088 ms] Processing    : seq=103..104 n=2 avg=25.40 min=25.6 max=25.8 alarm=no
+
+===== SYSTEM STATUS @ 105001 ms =====
+Task             Period   Jobs AvgRun(ms)  Misses   CPU(%)
+Sensor           1000 ms    105       20.1       0     1.73
+Processing       2000 ms     53       80.1       0     3.50
+Communication    5000 ms     20      150.1       0     2.47
+Logging         10000 ms     11       80.0       0     0.73
+Total CPU (4 tasks): 8.43 %   simulated/real clock ratio: 0.865
+Battery: 65.5 %   mode: NORMAL   energy consumed: 3448.2 units
+[105129 ms] Communication : TX packet #21 seq=99..104 summaries=3 samples=6 alarms=1 last_avg=25.40
+[105146 ms] Sensor        : seq=105 temp=26.0 C humidity=60 %
+[106018 ms] Sensor        : seq=106 temp=26.2 C humidity=61 %
+[106087 ms] Processing    : seq=105..106 n=2 avg=25.80 min=26.0 max=26.2 alarm=no
+[107015 ms] Sensor        : seq=107 temp=26.4 C humidity=62 %
+[108019 ms] Sensor        : seq=108 temp=26.6 C humidity=63 %
+[108088 ms] Processing    : seq=107..108 n=2 avg=26.20 min=26.4 max=26.6 alarm=YES
+[109018 ms] Sensor        : seq=109 temp=26.8 C humidity=64 %
+
+===== SYSTEM STATUS @ 110001 ms =====
+Task             Period   Jobs AvgRun(ms)  Misses   CPU(%)
+Sensor           1000 ms    110       20.1       0     1.74
+Processing       2000 ms     55       80.1       0     3.46
+Communication    5000 ms     21      150.1       0     2.48
+Logging         10000 ms     11       80.0       0     0.69
+Total CPU (4 tasks): 8.37 %   simulated/real clock ratio: 0.865
+Battery: 63.9 %   mode: NORMAL   energy consumed: 3606.5 units
+[110131 ms] Communication : TX packet #22 seq=105..108 summaries=2 samples=4 alarms=1 last_avg=26.20
+[110148 ms] Sensor        : seq=110 temp=25.0 C humidity=60 %
+[110217 ms] Processing    : seq=109..110 n=2 avg=26.20 min=25.0 max=26.8 alarm=YES
+[110286 ms] Logging       : record #12 uptime=110 s sensorQ=0/16 processedQ=1/8
+[111018 ms] Sensor        : seq=111 temp=25.2 C humidity=61 %
+[112018 ms] Sensor        : seq=112 temp=25.4 C humidity=62 %
+[112088 ms] Processing    : seq=111..112 n=2 avg=25.80 min=25.2 max=25.4 alarm=no
+[113018 ms] Sensor        : seq=113 temp=25.6 C humidity=63 %
+[114018 ms] Sensor        : seq=114 temp=25.8 C humidity=64 %
+[114087 ms] Processing    : seq=113..114 n=2 avg=25.40 min=25.6 max=25.8 alarm=no
+
+===== SYSTEM STATUS @ 115001 ms =====
+Task             Period   Jobs AvgRun(ms)  Misses   CPU(%)
+Sensor           1000 ms    115       20.1       0     1.74
+Processing       2000 ms     58       80.1       0     3.49
+Communication    5000 ms     22      150.1       0     2.48
+Logging         10000 ms     12       80.0       0     0.72
+Total CPU (4 tasks): 8.43 %   simulated/real clock ratio: 0.865
+Battery: 62.2 %   mode: NORMAL   energy consumed: 3779.2 units
+[115131 ms] Communication : TX packet #23 seq=109..114 summaries=3 samples=6 alarms=1 last_avg=25.40
+[115149 ms] Sensor        : seq=115 temp=26.0 C humidity=60 %
+[116019 ms] Sensor        : seq=116 temp=26.2 C humidity=61 %
+[116088 ms] Processing    : seq=115..116 n=2 avg=25.80 min=26.0 max=26.2 alarm=no
+[117018 ms] Sensor        : seq=117 temp=26.4 C humidity=62 %
+[118019 ms] Sensor        : seq=118 temp=26.6 C humidity=63 %
+[118088 ms] Processing    : seq=117..118 n=2 avg=26.20 min=26.4 max=26.6 alarm=YES
+[119018 ms] Sensor        : seq=119 temp=26.8 C humidity=64 %
+
+===== SYSTEM STATUS @ 120001 ms =====
+Task             Period   Jobs AvgRun(ms)  Misses   CPU(%)
+Sensor           1000 ms    120       20.1       0     1.74
+Processing       2000 ms     60       80.1       0     3.46
+Communication    5000 ms     23      150.1       0     2.49
+Logging         10000 ms     12       80.0       0     0.69
+Total CPU (4 tasks): 8.38 %   simulated/real clock ratio: 0.865
+Battery: 60.6 %   mode: NORMAL   energy consumed: 3937.5 units
+[120132 ms] Communication : TX packet #24 seq=115..118 summaries=2 samples=4 alarms=1 last_avg=26.20
+[120149 ms] Sensor        : seq=120 temp=25.0 C humidity=60 %
+[120219 ms] Processing    : seq=119..120 n=2 avg=26.20 min=25.0 max=26.8 alarm=YES
+[120287 ms] Logging       : record #13 uptime=120 s sensorQ=0/16 processedQ=1/8
+[121018 ms] Sensor        : seq=121 temp=25.2 C humidity=61 %
+[122018 ms] Sensor        : seq=122 temp=25.4 C humidity=62 %
+[122088 ms] Processing    : seq=121..122 n=2 avg=25.80 min=25.2 max=25.4 alarm=no
+[123018 ms] Sensor        : seq=123 temp=25.6 C humidity=63 %
+[124018 ms] Sensor        : seq=124 temp=25.8 C humidity=64 %
+[124087 ms] Processing    : seq=123..124 n=2 avg=25.40 min=25.6 max=25.8 alarm=no
+
+===== SYSTEM STATUS @ 125001 ms =====
+Task             Period   Jobs AvgRun(ms)  Misses   CPU(%)
+Sensor           1000 ms    125       20.1       0     1.74
+Processing       2000 ms     63       80.1       0     3.49
+Communication    5000 ms     24      150.1       0     2.49
+Logging         10000 ms     13       80.0       0     0.72
+Total CPU (4 tasks): 8.44 %   simulated/real clock ratio: 0.865
+Battery: 58.9 %   mode: ENERGY SAVING   energy consumed: 4110.2 units
+[125129 ms] Communication : TX packet #25 seq=119..124 summaries=3 samples=6 alarms=1 last_avg=25.40
+[125146 ms] Sensor        : seq=125 temp=26.0 C humidity=60 %
+[126019 ms] Sensor        : seq=126 temp=26.2 C humidity=61 %
+[126087 ms] Processing    : seq=125..126 n=2 avg=25.80 min=26.0 max=26.2 alarm=no
+[127018 ms] Sensor        : seq=127 temp=26.4 C humidity=62 %
+[128018 ms] Sensor        : seq=128 temp=26.6 C humidity=63 %
+[128087 ms] Processing    : seq=127..128 n=2 avg=26.20 min=26.4 max=26.6 alarm=YES
+[129018 ms] Sensor        : seq=129 temp=26.8 C humidity=64 %
+
+===== SYSTEM STATUS @ 130001 ms =====
+Task             Period   Jobs AvgRun(ms)  Misses   CPU(%)
+Sensor           1000 ms    130       20.1       0     1.74
+Processing       2000 ms     65       80.1       0     3.46
+Communication    5000 ms     25      150.1       0     2.50
+Logging         10000 ms     13       80.0       0     0.69
+Total CPU (4 tasks): 8.39 %   simulated/real clock ratio: 0.865
+Battery: 57.3 %   mode: ENERGY SAVING   energy consumed: 4268.5 units
+[130132 ms] Communication : TX packet #26 seq=125..128 summaries=2 samples=4 alarms=1 last_avg=26.20
+[130150 ms] Sensor        : seq=130 temp=25.0 C humidity=60 %
+[130220 ms] Processing    : seq=129..130 n=2 avg=26.20 min=25.0 max=26.8 alarm=YES
+[130290 ms] Logging       : record #14 uptime=130 s sensorQ=0/16 processedQ=1/8
+[131018 ms] Sensor        : seq=131 temp=25.2 C humidity=61 %
+[132018 ms] Sensor        : seq=132 temp=25.4 C humidity=62 %
+[132087 ms] Processing    : seq=131..132 n=2 avg=25.80 min=25.2 max=25.4 alarm=no
+[133019 ms] Sensor        : seq=133 temp=25.6 C humidity=63 %
+[134018 ms] Sensor        : seq=134 temp=25.8 C humidity=64 %
+[134088 ms] Processing    : seq=133..134 n=2 avg=25.40 min=25.6 max=25.8 alarm=no
+
+===== SYSTEM STATUS @ 135002 ms =====
+Task             Period   Jobs AvgRun(ms)  Misses   CPU(%)
+Sensor           1000 ms    135       20.1       0     1.74
+Processing       2000 ms     68       80.1       0     3.49
+Communication    5000 ms     26      150.1       0     2.50
+Logging         10000 ms     14       80.1       0     0.72
+Total CPU (4 tasks): 8.45 %   simulated/real clock ratio: 0.865
+Battery: 55.6 %   mode: ENERGY SAVING   energy consumed: 4441.2 units
+[135131 ms] Communication : TX packet #27 seq=129..134 summaries=3 samples=6 alarms=1 last_avg=25.40
+[135149 ms] Sensor        : seq=135 temp=26.0 C humidity=60 %
+[136019 ms] Sensor        : seq=136 temp=26.2 C humidity=61 %
+[136088 ms] Processing    : seq=135..136 n=2 avg=25.80 min=26.0 max=26.2 alarm=no
+[137019 ms] Sensor        : seq=137 temp=26.4 C humidity=62 %
+[138018 ms] Sensor        : seq=138 temp=26.6 C humidity=63 %
+[138087 ms] Processing    : seq=137..138 n=2 avg=26.20 min=26.4 max=26.6 alarm=YES
+[139018 ms] Sensor        : seq=139 temp=26.8 C humidity=64 %
+
+===== SYSTEM STATUS @ 140001 ms =====
+Task             Period   Jobs AvgRun(ms)  Misses   CPU(%)
+Sensor           1000 ms    140       20.1       0     1.74
+Processing       2000 ms     70       80.1       0     3.46
+Communication    5000 ms     27      150.1       0     2.50
+Logging         10000 ms     14       80.1       0     0.69
+Total CPU (4 tasks): 8.40 %   simulated/real clock ratio: 0.865
+Battery: 54.0 %   mode: ENERGY SAVING   energy consumed: 4599.5 units
+[140133 ms] Communication : TX packet #28 seq=135..138 summaries=2 samples=4 alarms=1 last_avg=26.20
+[140151 ms] Sensor        : seq=140 temp=25.0 C humidity=60 %
+[140222 ms] Processing    : seq=139..140 n=2 avg=26.20 min=25.0 max=26.8 alarm=YES
+[140291 ms] Logging       : record #15 uptime=140 s sensorQ=0/16 processedQ=1/8
+[141018 ms] Sensor        : seq=141 temp=25.2 C humidity=61 %
+[142018 ms] Sensor        : seq=142 temp=25.4 C humidity=62 %
+[142087 ms] Processing    : seq=141..142 n=2 avg=25.80 min=25.2 max=25.4 alarm=no
+[143019 ms] Sensor        : seq=143 temp=25.6 C humidity=63 %
+[144018 ms] Sensor        : seq=144 temp=25.8 C humidity=64 %
+[144086 ms] Processing    : seq=143..144 n=2 avg=25.40 min=25.6 max=25.8 alarm=no
+
+===== SYSTEM STATUS @ 145001 ms =====
+Task             Period   Jobs AvgRun(ms)  Misses   CPU(%)
+Sensor           1000 ms    145       20.1       0     1.74
+Processing       2000 ms     73       80.1       0     3.49
+Communication    5000 ms     28      150.1       0     2.51
+Logging         10000 ms     15       80.0       0     0.72
+Total CPU (4 tasks): 8.45 %   simulated/real clock ratio: 0.865
+Battery: 52.3 %   mode: ENERGY SAVING   energy consumed: 4772.2 units
+[145130 ms] Communication : TX packet #29 seq=139..144 summaries=3 samples=6 alarms=1 last_avg=25.40
+[145147 ms] Sensor        : seq=145 temp=26.0 C humidity=60 %
+[146018 ms] Sensor        : seq=146 temp=26.2 C humidity=61 %
+[146088 ms] Processing    : seq=145..146 n=2 avg=25.80 min=26.0 max=26.2 alarm=no
+[147018 ms] Sensor        : seq=147 temp=26.4 C humidity=62 %
+[148018 ms] Sensor        : seq=148 temp=26.6 C humidity=63 %
+[148087 ms] Processing    : seq=147..148 n=2 avg=26.20 min=26.4 max=26.6 alarm=YES
+[149018 ms] Sensor        : seq=149 temp=26.8 C humidity=64 %
+
+===== SYSTEM STATUS @ 150001 ms =====
+Task             Period   Jobs AvgRun(ms)  Misses   CPU(%)
+Sensor           1000 ms    150       20.1       0     1.74
+Processing       2000 ms     75       80.1       0     3.46
+Communication    5000 ms     29      150.1       0     2.51
+Logging         10000 ms     15       80.0       0     0.69
+Total CPU (4 tasks): 8.40 %   simulated/real clock ratio: 0.865
+Battery: 50.7 %   mode: ENERGY SAVING   energy consumed: 4930.5 units
+[150132 ms] Communication : TX packet #30 seq=145..148 summaries=2 samples=4 alarms=1 last_avg=26.20
+[150149 ms] Sensor        : seq=150 temp=25.0 C humidity=60 %
+[150218 ms] Processing    : seq=149..150 n=2 avg=26.20 min=25.0 max=26.8 alarm=YES
+[150288 ms] Logging       : record #16 uptime=150 s sensorQ=0/16 processedQ=1/8
+[151018 ms] Sensor        : seq=151 temp=25.2 C humidity=61 %
+[152018 ms] Sensor        : seq=152 temp=25.4 C humidity=62 %
+[152088 ms] Processing    : seq=151..152 n=2 avg=25.80 min=25.2 max=25.4 alarm=no
+[153019 ms] Sensor        : seq=153 temp=25.6 C humidity=63 %
+[154018 ms] Sensor        : seq=154 temp=25.8 C humidity=64 %
+[154087 ms] Processing    : seq=153..154 n=2 avg=25.40 min=25.6 max=25.8 alarm=no
+
+===== SYSTEM STATUS @ 155001 ms =====
+Task             Period   Jobs AvgRun(ms)  Misses   CPU(%)
+Sensor           1000 ms    155       20.1       0     1.74
+Processing       2000 ms     78       80.1       0     3.49
+Communication    5000 ms     30      150.1       0     2.51
+Logging         10000 ms     16       80.0       0     0.72
+Total CPU (4 tasks): 8.45 %   simulated/real clock ratio: 0.866
+Battery: 49.0 %   mode: ENERGY SAVING   energy consumed: 5103.2 units
+[155134 ms] Communication : TX packet #31 seq=149..154 summaries=3 samples=6 alarms=1 last_avg=25.40
+[155151 ms] Sensor        : seq=155 temp=26.0 C humidity=60 %
+[156019 ms] Sensor        : seq=156 temp=26.2 C humidity=61 %
+[156088 ms] Processing    : seq=155..156 n=2 avg=25.80 min=26.0 max=26.2 alarm=no
+[157018 ms] Sensor        : seq=157 temp=26.4 C humidity=62 %
+[158018 ms] Sensor        : seq=158 temp=26.6 C humidity=63 %
+[158090 ms] Processing    : seq=157..158 n=2 avg=26.20 min=26.4 max=26.6 alarm=YES
+[159018 ms] Sensor        : seq=159 temp=26.8 C humidity=64 %
+
+===== SYSTEM STATUS @ 160001 ms =====
+Task             Period   Jobs AvgRun(ms)  Misses   CPU(%)
+Sensor           1000 ms    160       20.1       0     1.74
+Processing       2000 ms     80       80.1       0     3.47
+Communication    5000 ms     31      150.1       0     2.52
+Logging         10000 ms     16       80.0       0     0.69
+Total CPU (4 tasks): 8.42 %   simulated/real clock ratio: 0.866
+Battery: 47.4 %   mode: ENERGY SAVING   energy consumed: 5261.5 units
+[160133 ms] Communication : TX packet #32 seq=155..158 summaries=2 samples=4 alarms=1 last_avg=26.20
+[160150 ms] Sensor        : seq=160 temp=25.0 C humidity=60 %
+[160221 ms] Processing    : seq=159..160 n=2 avg=26.20 min=25.0 max=26.8 alarm=YES
+[160290 ms] Logging       : record #17 uptime=160 s sensorQ=0/16 processedQ=1/8
+[161018 ms] Sensor        : seq=161 temp=25.2 C humidity=61 %
+[162019 ms] Sensor        : seq=162 temp=25.4 C humidity=62 %
+[162089 ms] Processing    : seq=161..162 n=2 avg=25.80 min=25.2 max=25.4 alarm=no
+[163018 ms] Sensor        : seq=163 temp=25.6 C humidity=63 %
+[164018 ms] Sensor        : seq=164 temp=25.8 C humidity=64 %
+[164088 ms] Processing    : seq=163..164 n=2 avg=25.40 min=25.6 max=25.8 alarm=no
+
+===== SYSTEM STATUS @ 165001 ms =====
+Task             Period   Jobs AvgRun(ms)  Misses   CPU(%)
+Sensor           1000 ms    165       20.1       0     1.74
+Processing       2000 ms     83       80.1       0     3.49
+Communication    5000 ms     32      150.1       0     2.52
+Logging         10000 ms     17       80.0       0     0.71
+Total CPU (4 tasks): 8.46 %   simulated/real clock ratio: 0.866
+Battery: 45.7 %   mode: ENERGY SAVING   energy consumed: 5434.2 units
+[165131 ms] Communication : TX packet #33 seq=159..164 summaries=3 samples=6 alarms=1 last_avg=25.40
+[165148 ms] Sensor        : seq=165 temp=26.0 C humidity=60 %
+[166019 ms] Sensor        : seq=166 temp=26.2 C humidity=61 %
+[166088 ms] Processing    : seq=165..166 n=2 avg=25.80 min=26.0 max=26.2 alarm=no
+[167019 ms] Sensor        : seq=167 temp=26.4 C humidity=62 %
+[168018 ms] Sensor        : seq=168 temp=26.6 C humidity=63 %
+[168087 ms] Processing    : seq=167..168 n=2 avg=26.20 min=26.4 max=26.6 alarm=YES
+[169018 ms] Sensor        : seq=169 temp=26.8 C humidity=64 %
+
+===== SYSTEM STATUS @ 170001 ms =====
+Task             Period   Jobs AvgRun(ms)  Misses   CPU(%)
+Sensor           1000 ms    170       20.1       0     1.74
+Processing       2000 ms     85       80.1       0     3.47
+Communication    5000 ms     33      150.1       0     2.52
+Logging         10000 ms     17       80.0       0     0.69
+Total CPU (4 tasks): 8.42 %   simulated/real clock ratio: 0.866
+Battery: 44.1 %   mode: ENERGY SAVING   energy consumed: 5592.5 units
+[170131 ms] Communication : TX packet #34 seq=165..168 summaries=2 samples=4 alarms=1 last_avg=26.20
+[170149 ms] Sensor        : seq=170 temp=25.0 C humidity=60 %
+[170219 ms] Processing    : seq=169..170 n=2 avg=26.20 min=25.0 max=26.8 alarm=YES
+[170288 ms] Logging       : record #18 uptime=170 s sensorQ=0/16 processedQ=1/8
+[171018 ms] Sensor        : seq=171 temp=25.2 C humidity=61 %
+[172018 ms] Sensor        : seq=172 temp=25.4 C humidity=62 %
+[172088 ms] Processing    : seq=171..172 n=2 avg=25.80 min=25.2 max=25.4 alarm=no
+[173018 ms] Sensor        : seq=173 temp=25.6 C humidity=63 %
+[174018 ms] Sensor        : seq=174 temp=25.8 C humidity=64 %
+[174087 ms] Processing    : seq=173..174 n=2 avg=25.40 min=25.6 max=25.8 alarm=no
+
+===== SYSTEM STATUS @ 175001 ms =====
+Task             Period   Jobs AvgRun(ms)  Misses   CPU(%)
+Sensor           1000 ms    175       20.1       0     1.74
+Processing       2000 ms     88       80.1       0     3.49
+Communication    5000 ms     34      150.1       0     2.53
+Logging         10000 ms     18       80.0       0     0.71
+Total CPU (4 tasks): 8.46 %   simulated/real clock ratio: 0.866
+Battery: 42.3 %   mode: ENERGY SAVING   energy consumed: 5765.2 units
+[175131 ms] Communication : TX packet #35 seq=169..174 summaries=3 samples=6 alarms=1 last_avg=25.40
+[175148 ms] Sensor        : seq=175 temp=26.0 C humidity=60 %
+[176018 ms] Sensor        : seq=176 temp=26.2 C humidity=61 %
+[176087 ms] Processing    : seq=175..176 n=2 avg=25.80 min=26.0 max=26.2 alarm=no
+[177019 ms] Sensor        : seq=177 temp=26.4 C humidity=62 %
+[178017 ms] Sensor        : seq=178 temp=26.6 C humidity=63 %
+[178088 ms] Processing    : seq=177..178 n=2 avg=26.20 min=26.4 max=26.6 alarm=YES
+[179018 ms] Sensor        : seq=179 temp=26.8 C humidity=64 %
+
+===== SYSTEM STATUS @ 180001 ms =====
+Task             Period   Jobs AvgRun(ms)  Misses   CPU(%)
+Sensor           1000 ms    180       20.1       0     1.74
+Processing       2000 ms     90       80.1       0     3.47
+Communication    5000 ms     35      150.1       0     2.53
+Logging         10000 ms     18       80.0       0     0.69
+Total CPU (4 tasks): 8.43 %   simulated/real clock ratio: 0.866
+Battery: 40.8 %   mode: ENERGY SAVING   energy consumed: 5923.5 units
+[180132 ms] Communication : TX packet #36 seq=175..178 summaries=2 samples=4 alarms=1 last_avg=26.20
+[180150 ms] Sensor        : seq=180 temp=25.0 C humidity=60 %
+[180219 ms] Processing    : seq=179..180 n=2 avg=26.20 min=25.0 max=26.8 alarm=YES
+[180288 ms] Logging       : record #19 uptime=180 s sensorQ=0/16 processedQ=1/8
+[181018 ms] Sensor        : seq=181 temp=25.2 C humidity=61 %
+[182018 ms] Sensor        : seq=182 temp=25.4 C humidity=62 %
+[182088 ms] Processing    : seq=181..182 n=2 avg=25.80 min=25.2 max=25.4 alarm=no
+[183018 ms] Sensor        : seq=183 temp=25.6 C humidity=63 %
+[184018 ms] Sensor        : seq=184 temp=25.8 C humidity=64 %
+[184087 ms] Processing    : seq=183..184 n=2 avg=25.40 min=25.6 max=25.8 alarm=no
+
+===== SYSTEM STATUS @ 185001 ms =====
+Task             Period   Jobs AvgRun(ms)  Misses   CPU(%)
+Sensor           1000 ms    185       20.1       0     1.74
+Processing       2000 ms     93       80.1       0     3.49
+Communication    5000 ms     36      150.1       0     2.53
+Logging         10000 ms     19       80.0       0     0.71
+Total CPU (4 tasks): 8.47 %   simulated/real clock ratio: 0.867
+Battery: 39.0 %   mode: ENERGY SAVING   energy consumed: 6096.2 units
+[185130 ms] Communication : TX packet #37 seq=179..184 summaries=3 samples=6 alarms=1 last_avg=25.40
+[185148 ms] Sensor        : seq=185 temp=26.0 C humidity=60 %
+[186018 ms] Sensor        : seq=186 temp=26.2 C humidity=61 %
+[186087 ms] Processing    : seq=185..186 n=2 avg=25.80 min=26.0 max=26.2 alarm=no
+[187018 ms] Sensor        : seq=187 temp=26.4 C humidity=62 %
+[188017 ms] Sensor        : seq=188 temp=26.6 C humidity=63 %
+[188087 ms] Processing    : seq=187..188 n=2 avg=26.20 min=26.4 max=26.6 alarm=YES
+[189018 ms] Sensor        : seq=189 temp=26.8 C humidity=64 %
+
+===== SYSTEM STATUS @ 190001 ms =====
+Task             Period   Jobs AvgRun(ms)  Misses   CPU(%)
+Sensor           1000 ms    190       20.1       0     1.74
+Processing       2000 ms     95       80.1       0     3.47
+Communication    5000 ms     37      150.1       0     2.53
+Logging         10000 ms     19       80.0       0     0.69
+Total CPU (4 tasks): 8.43 %   simulated/real clock ratio: 0.867
+Battery: 37.5 %   mode: ENERGY SAVING   energy consumed: 6254.5 units
+[190133 ms] Communication : TX packet #38 seq=185..188 summaries=2 samples=4 alarms=1 last_avg=26.20
+[190151 ms] Sensor        : seq=190 temp=25.0 C humidity=60 %
+[190221 ms] Processing    : seq=189..190 n=2 avg=26.20 min=25.0 max=26.8 alarm=YES
+[190291 ms] Logging       : record #20 uptime=190 s sensorQ=0/16 processedQ=1/8
+[191019 ms] Sensor        : seq=191 temp=25.2 C humidity=61 %
+[192018 ms] Sensor        : seq=192 temp=25.4 C humidity=62 %
+[192087 ms] Processing    : seq=191..192 n=2 avg=25.80 min=25.2 max=25.4 alarm=no
+[193018 ms] Sensor        : seq=193 temp=25.6 C humidity=63 %
+[194018 ms] Sensor        : seq=194 temp=25.8 C humidity=64 %
+[194085 ms] Processing    : seq=193..194 n=2 avg=25.40 min=25.6 max=25.8 alarm=no
+
+===== SYSTEM STATUS @ 195001 ms =====
+Task             Period   Jobs AvgRun(ms)  Misses   CPU(%)
+Sensor           1000 ms    195       20.1       0     1.74
+Processing       2000 ms     98       80.1       0     3.49
+Communication    5000 ms     38      150.1       0     2.53
+Logging         10000 ms     20       80.0       0     0.71
+Total CPU (4 tasks): 8.47 %   simulated/real clock ratio: 0.867
+Battery: 35.7 %   mode: ENERGY SAVING   energy consumed: 6427.2 units
+[195133 ms] Communication : TX packet #39 seq=189..194 summaries=3 samples=6 alarms=1 last_avg=25.40
+[195150 ms] Sensor        : seq=195 temp=26.0 C humidity=60 %
+[196018 ms] Sensor        : seq=196 temp=26.2 C humidity=61 %
+[196089 ms] Processing    : seq=195..196 n=2 avg=25.80 min=26.0 max=26.2 alarm=no
+[197018 ms] Sensor        : seq=197 temp=26.4 C humidity=62 %
+[198018 ms] Sensor        : seq=198 temp=26.6 C humidity=63 %
+[198088 ms] Processing    : seq=197..198 n=2 avg=26.20 min=26.4 max=26.6 alarm=YES
+[199018 ms] Sensor        : seq=199 temp=26.8 C humidity=64 %
+
+===== SYSTEM STATUS @ 200001 ms =====
+Task             Period   Jobs AvgRun(ms)  Misses   CPU(%)
+Sensor           1000 ms    200       20.1       0     1.74
+Processing       2000 ms    100       80.1       0     3.47
+Communication    5000 ms     39      150.1       0     2.54
+Logging         10000 ms     20       80.0       0     0.69
+Total CPU (4 tasks): 8.44 %   simulated/real clock ratio: 0.866
+Battery: 34.1 %   mode: ENERGY SAVING   energy consumed: 6585.5 units
+[200132 ms] Communication : TX packet #40 seq=195..198 summaries=2 samples=4 alarms=1 last_avg=26.20
+[200150 ms] Sensor        : seq=200 temp=25.0 C humidity=60 %
+[200219 ms] Processing    : seq=199..200 n=2 avg=26.20 min=25.0 max=26.8 alarm=YES
+[200288 ms] Logging       : record #21 uptime=200 s sensorQ=0/16 processedQ=1/8
+[201018 ms] Sensor        : seq=201 temp=25.2 C humidity=61 %
+[202019 ms] Sensor        : seq=202 temp=25.4 C humidity=62 %
+[202089 ms] Processing    : seq=201..202 n=2 avg=25.80 min=25.2 max=25.4 alarm=no
+[203019 ms] Sensor        : seq=203 temp=25.6 C humidity=63 %
+[204018 ms] Sensor        : seq=204 temp=25.8 C humidity=64 %
+[204086 ms] Processing    : seq=203..204 n=2 avg=25.40 min=25.6 max=25.8 alarm=no
+
+===== SYSTEM STATUS @ 205001 ms =====
+Task             Period   Jobs AvgRun(ms)  Misses   CPU(%)
+Sensor           1000 ms    205       20.1       0     1.74
+Processing       2000 ms    103       80.1       0     3.48
+Communication    5000 ms     40      150.1       0     2.54
+Logging         10000 ms     21       80.0       0     0.71
+Total CPU (4 tasks): 8.47 %   simulated/real clock ratio: 0.866
+Battery: 32.4 %   mode: ENERGY SAVING   energy consumed: 6758.2 units
+[205131 ms] Communication : TX packet #41 seq=199..204 summaries=3 samples=6 alarms=1 last_avg=25.40
+[205148 ms] Sensor        : seq=205 temp=26.0 C humidity=60 %
+[206017 ms] Sensor        : seq=206 temp=26.2 C humidity=61 %
+[206088 ms] Processing    : seq=205..206 n=2 avg=25.80 min=26.0 max=26.2 alarm=no
+[207018 ms] Sensor        : seq=207 temp=26.4 C humidity=62 %
+[208018 ms] Sensor        : seq=208 temp=26.6 C humidity=63 %
+[208088 ms] Processing    : seq=207..208 n=2 avg=26.20 min=26.4 max=26.6 alarm=YES
+[209018 ms] Sensor        : seq=209 temp=26.8 C humidity=64 %
+
+===== SYSTEM STATUS @ 210001 ms =====
+Task             Period   Jobs AvgRun(ms)  Misses   CPU(%)
+Sensor           1000 ms    210       20.1       0     1.74
+Processing       2000 ms    105       80.1       0     3.47
+Communication    5000 ms     41      150.1       0     2.54
+Logging         10000 ms     21       80.0       0     0.69
+Total CPU (4 tasks): 8.44 %   simulated/real clock ratio: 0.866
+Battery: 30.8 %   mode: ENERGY SAVING   energy consumed: 6916.5 units
+[210130 ms] Communication : TX packet #42 seq=205..208 summaries=2 samples=4 alarms=1 last_avg=26.20
+[210148 ms] Sensor        : seq=210 temp=25.0 C humidity=60 %
+[210219 ms] Processing    : seq=209..210 n=2 avg=26.20 min=25.0 max=26.8 alarm=YES
+[210290 ms] Logging       : record #22 uptime=210 s sensorQ=0/16 processedQ=1/8
+[211018 ms] Sensor        : seq=211 temp=25.2 C humidity=61 %
+[212018 ms] Sensor        : seq=212 temp=25.4 C humidity=62 %
+[212088 ms] Processing    : seq=211..212 n=2 avg=25.80 min=25.2 max=25.4 alarm=no
+[213017 ms] Sensor        : seq=213 temp=25.6 C humidity=63 %
+[214018 ms] Sensor        : seq=214 temp=25.8 C humidity=64 %
+[214081 ms] Processing    : seq=213..214 n=2 avg=25.40 min=25.6 max=25.8 alarm=no
+
+===== SYSTEM STATUS @ 215001 ms =====
+Task             Period   Jobs AvgRun(ms)  Misses   CPU(%)
+Sensor           1000 ms    215       20.1       0     1.74
+Processing       2000 ms    108       80.1       0     3.48
+Communication    5000 ms     42      150.1       0     2.54
+Logging         10000 ms     22       80.0       0     0.71
+Total CPU (4 tasks): 8.47 %   simulated/real clock ratio: 0.867
+Battery: 29.1 %   mode: LOW POWER   energy consumed: 7089.2 units
+[215130 ms] Communication : TX packet #43 seq=209..214 summaries=3 samples=6 alarms=1 last_avg=25.40
+[215148 ms] Sensor        : seq=215 temp=26.0 C humidity=60 %
+[216018 ms] Sensor        : seq=216 temp=26.2 C humidity=61 %
+[216087 ms] Processing    : seq=215..216 n=2 avg=25.80 min=26.0 max=26.2 alarm=no
+[217018 ms] Sensor        : seq=217 temp=26.4 C humidity=62 %
+[218018 ms] Sensor        : seq=218 temp=26.6 C humidity=63 %
+[218087 ms] Processing    : seq=217..218 n=2 avg=26.20 min=26.4 max=26.6 alarm=YES
+[219018 ms] Sensor        : seq=219 temp=26.8 C humidity=64 %
+
+===== SYSTEM STATUS @ 220001 ms =====
+Task             Period   Jobs AvgRun(ms)  Misses   CPU(%)
+Sensor           1000 ms    220       20.1       0     1.74
+Processing       2000 ms    110       80.1       0     3.47
+Communication    5000 ms     43      150.1       0     2.54
+Logging         10000 ms     22       80.0       0     0.69
+Total CPU (4 tasks): 8.44 %   simulated/real clock ratio: 0.867
+Battery: 27.5 %   mode: LOW POWER   energy consumed: 7247.5 units
+[220132 ms] Communication : TX packet #44 seq=215..218 summaries=2 samples=4 alarms=1 last_avg=26.20
+[220149 ms] Sensor        : seq=220 temp=25.0 C humidity=60 %
+[220220 ms] Processing    : seq=219..220 n=2 avg=26.20 min=25.0 max=26.8 alarm=YES
+[220290 ms] Logging       : record #23 uptime=220 s sensorQ=0/16 processedQ=1/8
+[221019 ms] Sensor        : seq=221 temp=25.2 C humidity=61 %
+[222018 ms] Sensor        : seq=222 temp=25.4 C humidity=62 %
+[222090 ms] Processing    : seq=221..222 n=2 avg=25.80 min=25.2 max=25.4 alarm=no
+[223018 ms] Sensor        : seq=223 temp=25.6 C humidity=63 %
+[224019 ms] Sensor        : seq=224 temp=25.8 C humidity=64 %
+[224088 ms] Processing    : seq=223..224 n=2 avg=25.40 min=25.6 max=25.8 alarm=no
+
+===== SYSTEM STATUS @ 225001 ms =====
+Task             Period   Jobs AvgRun(ms)  Misses   CPU(%)
+Sensor           1000 ms    225       20.1       0     1.74
+Processing       2000 ms    113       80.1       0     3.48
+Communication    5000 ms     44      150.1       0     2.54
+Logging         10000 ms     23       80.0       0     0.71
+Total CPU (4 tasks): 8.47 %   simulated/real clock ratio: 0.867
+Battery: 25.8 %   mode: LOW POWER   energy consumed: 7420.2 units
+[225132 ms] Communication : TX packet #45 seq=219..224 summaries=3 samples=6 alarms=1 last_avg=25.40
+[225150 ms] Sensor        : seq=225 temp=26.0 C humidity=60 %
+[226018 ms] Sensor        : seq=226 temp=26.2 C humidity=61 %
+[226089 ms] Processing    : seq=225..226 n=2 avg=25.80 min=26.0 max=26.2 alarm=no
+[227018 ms] Sensor        : seq=227 temp=26.4 C humidity=62 %
+[228019 ms] Sensor        : seq=228 temp=26.6 C humidity=63 %
+[228088 ms] Processing    : seq=227..228 n=2 avg=26.20 min=26.4 max=26.6 alarm=YES
+[229018 ms] Sensor        : seq=229 temp=26.8 C humidity=64 %
+
+===== SYSTEM STATUS @ 230001 ms =====
+Task             Period   Jobs AvgRun(ms)  Misses   CPU(%)
+Sensor           1000 ms    230       20.1       0     1.74
+Processing       2000 ms    115       80.1       0     3.47
+Communication    5000 ms     45      150.1       0     2.54
+Logging         10000 ms     23       80.0       0     0.69
+Total CPU (4 tasks): 8.44 %   simulated/real clock ratio: 0.866
+Battery: 24.2 %   mode: LOW POWER   energy consumed: 7578.5 units
+[230131 ms] Communication : TX packet #46 seq=225..228 summaries=2 samples=4 alarms=1 last_avg=26.20
+[230149 ms] Sensor        : seq=230 temp=25.0 C humidity=60 %
+[230218 ms] Processing    : seq=229..230 n=2 avg=26.20 min=25.0 max=26.8 alarm=YES
+[230288 ms] Logging       : record #24 uptime=230 s sensorQ=0/16 processedQ=1/8
+[231018 ms] Sensor        : seq=231 temp=25.2 C humidity=61 %
+[232018 ms] Sensor        : seq=232 temp=25.4 C humidity=62 %
+[232087 ms] Processing    : seq=231..232 n=2 avg=25.80 min=25.2 max=25.4 alarm=no
+[233019 ms] Sensor        : seq=233 temp=25.6 C humidity=63 %
+[234018 ms] Sensor        : seq=234 temp=25.8 C humidity=64 %
+[234087 ms] Processing    : seq=233..234 n=2 avg=25.40 min=25.6 max=25.8 alarm=no
+
+===== SYSTEM STATUS @ 235001 ms =====
+Task             Period   Jobs AvgRun(ms)  Misses   CPU(%)
+Sensor           1000 ms    235       20.1       0     1.74
+Processing       2000 ms    118       80.1       0     3.48
+Communication    5000 ms     46      150.1       0     2.54
+Logging         10000 ms     24       80.0       0     0.71
+Total CPU (4 tasks): 8.47 %   simulated/real clock ratio: 0.866
+Battery: 22.5 %   mode: LOW POWER   energy consumed: 7751.2 units
+[235133 ms] Communication : TX packet #47 seq=229..234 summaries=3 samples=6 alarms=1 last_avg=25.40
+[235151 ms] Sensor        : seq=235 temp=26.0 C humidity=60 %
+[236018 ms] Sensor        : seq=236 temp=26.2 C humidity=61 %
+[236088 ms] Processing    : seq=235..236 n=2 avg=25.80 min=26.0 max=26.2 alarm=no
+[237018 ms] Sensor        : seq=237 temp=26.4 C humidity=62 %
+[238018 ms] Sensor        : seq=238 temp=26.6 C humidity=63 %
+[238087 ms] Processing    : seq=237..238 n=2 avg=26.20 min=26.4 max=26.6 alarm=YES
+[239018 ms] Sensor        : seq=239 temp=26.8 C humidity=64 %
+
+===== SYSTEM STATUS @ 240001 ms =====
+Task             Period   Jobs AvgRun(ms)  Misses   CPU(%)
+Sensor           1000 ms    240       20.1       0     1.74
+Processing       2000 ms    120       80.1       0     3.47
+Communication    5000 ms     47      150.1       0     2.55
+Logging         10000 ms     24       80.0       0     0.69
+Total CPU (4 tasks): 8.45 %   simulated/real clock ratio: 0.867
+Battery: 20.9 %   mode: LOW POWER   energy consumed: 7909.6 units
+[240131 ms] Communication : TX packet #48 seq=235..238 summaries=2 samples=4 alarms=1 last_avg=26.20
+[240149 ms] Sensor        : seq=240 temp=25.0 C humidity=60 %
+[240218 ms] Processing    : seq=239..240 n=2 avg=26.20 min=25.0 max=26.8 alarm=YES
+[240288 ms] Logging       : record #25 uptime=240 s sensorQ=0/16 processedQ=1/8
+[241018 ms] Sensor        : seq=241 temp=25.2 C humidity=61 %
+[242018 ms] Sensor        : seq=242 temp=25.4 C humidity=62 %
+[242086 ms] Processing    : seq=241..242 n=2 avg=25.80 min=25.2 max=25.4 alarm=no
+[243018 ms] Sensor        : seq=243 temp=25.6 C humidity=63 %
+[244018 ms] Sensor        : seq=244 temp=25.8 C humidity=64 %
+[244087 ms] Processing    : seq=243..244 n=2 avg=25.40 min=25.6 max=25.8 alarm=no
+
+===== SYSTEM STATUS @ 245001 ms =====
+Task             Period   Jobs AvgRun(ms)  Misses   CPU(%)
+Sensor           1000 ms    245       20.1       0     1.74
+Processing       2000 ms    123       80.1       0     3.48
+Communication    5000 ms     48      150.1       0     2.55
+Logging         10000 ms     25       80.0       0     0.71
+Total CPU (4 tasks): 8.48 %   simulated/real clock ratio: 0.867
+Battery: 19.2 %   mode: LOW POWER   energy consumed: 8082.2 units
+[245132 ms] Communication : TX packet #49 seq=239..244 summaries=3 samples=6 alarms=1 last_avg=25.40
+[245149 ms] Sensor        : seq=245 temp=26.0 C humidity=60 %
+[246018 ms] Sensor        : seq=246 temp=26.2 C humidity=61 %
+[246087 ms] Processing    : seq=245..246 n=2 avg=25.80 min=26.0 max=26.2 alarm=no
+[247018 ms] Sensor        : seq=247 temp=26.4 C humidity=62 %
+[248018 ms] Sensor        : seq=248 temp=26.6 C humidity=63 %
+[248087 ms] Processing    : seq=247..248 n=2 avg=26.20 min=26.4 max=26.6 alarm=YES
+[249018 ms] Sensor        : seq=249 temp=26.8 C humidity=64 %
+
+===== SYSTEM STATUS @ 250001 ms =====
+Task             Period   Jobs AvgRun(ms)  Misses   CPU(%)
+Sensor           1000 ms    250       20.1       0     1.74
+Processing       2000 ms    125       80.1       0     3.47
+Communication    5000 ms     49      150.1       0     2.55
+Logging         10000 ms     25       80.0       0     0.69
+Total CPU (4 tasks): 8.45 %   simulated/real clock ratio: 0.866
+Battery: 17.6 %   mode: LOW POWER   energy consumed: 8240.5 units
+[250131 ms] Communication : TX packet #50 seq=245..248 summaries=2 samples=4 alarms=1 last_avg=26.20
+[250149 ms] Sensor        : seq=250 temp=25.0 C humidity=60 %
+[250218 ms] Processing    : seq=249..250 n=2 avg=26.20 min=25.0 max=26.8 alarm=YES
+[250287 ms] Logging       : record #26 uptime=250 s sensorQ=0/16 processedQ=1/8
+[251018 ms] Sensor        : seq=251 temp=25.2 C humidity=61 %
+[252018 ms] Sensor        : seq=252 temp=25.4 C humidity=62 %
+[252087 ms] Processing    : seq=251..252 n=2 avg=25.80 min=25.2 max=25.4 alarm=no
+[253018 ms] Sensor        : seq=253 temp=25.6 C humidity=63 %
+[254019 ms] Sensor        : seq=254 temp=25.8 C humidity=64 %
+[254089 ms] Processing    : seq=253..254 n=2 avg=25.40 min=25.6 max=25.8 alarm=no
+
+===== SYSTEM STATUS @ 255001 ms =====
+Task             Period   Jobs AvgRun(ms)  Misses   CPU(%)
+Sensor           1000 ms    255       20.1       0     1.74
+Processing       2000 ms    128       80.1       0     3.48
+Communication    5000 ms     50      150.1       0     2.55
+Logging         10000 ms     26       80.0       0     0.71
+Total CPU (4 tasks): 8.48 %   simulated/real clock ratio: 0.866
+Battery: 15.9 %   mode: LOW POWER   energy consumed: 8413.2 units
+[255131 ms] Communication : TX packet #51 seq=249..254 summaries=3 samples=6 alarms=1 last_avg=25.40
+[255148 ms] Sensor        : seq=255 temp=26.0 C humidity=60 %
+[256018 ms] Sensor        : seq=256 temp=26.2 C humidity=61 %
+[256088 ms] Processing    : seq=255..256 n=2 avg=25.80 min=26.0 max=26.2 alarm=no
+[257018 ms] Sensor        : seq=257 temp=26.4 C humidity=62 %
+[258018 ms] Sensor        : seq=258 temp=26.6 C humidity=63 %
+[258088 ms] Processing    : seq=257..258 n=2 avg=26.20 min=26.4 max=26.6 alarm=YES
+[259018 ms] Sensor        : seq=259 temp=26.8 C humidity=64 %
+
+===== SYSTEM STATUS @ 260001 ms =====
+Task             Period   Jobs AvgRun(ms)  Misses   CPU(%)
+Sensor           1000 ms    260       20.1       0     1.74
+Processing       2000 ms    130       80.1       0     3.47
+Communication    5000 ms     51      150.1       0     2.55
+Logging         10000 ms     26       80.0       0     0.69
+Total CPU (4 tasks): 8.45 %   simulated/real clock ratio: 0.866
+Battery: 14.3 %   mode: LOW POWER   energy consumed: 8571.5 units
+[260132 ms] Communication : TX packet #52 seq=255..258 summaries=2 samples=4 alarms=1 last_avg=26.20
+[260150 ms] Sensor        : seq=260 temp=25.0 C humidity=60 %
+[260219 ms] Processing    : seq=259..260 n=2 avg=26.20 min=25.0 max=26.8 alarm=YES
+[260289 ms] Logging       : record #27 uptime=260 s sensorQ=0/16 processedQ=1/8
+[261018 ms] Sensor        : seq=261 temp=25.2 C humidity=61 %
+[262018 ms] Sensor        : seq=262 temp=25.4 C humidity=62 %
+[262087 ms] Processing    : seq=261..262 n=2 avg=25.80 min=25.2 max=25.4 alarm=no
+[263018 ms] Sensor        : seq=263 temp=25.6 C humidity=63 %
+[264017 ms] Sensor        : seq=264 temp=25.8 C humidity=64 %
+[264087 ms] Processing    : seq=263..264 n=2 avg=25.40 min=25.6 max=25.8 alarm=no
+
+===== SYSTEM STATUS @ 265001 ms =====
+Task             Period   Jobs AvgRun(ms)  Misses   CPU(%)
+Sensor           1000 ms    265       20.1       0     1.74
+Processing       2000 ms    133       80.1       0     3.48
+Communication    5000 ms     52      150.1       0     2.55
+Logging         10000 ms     27       80.0       0     0.71
+Total CPU (4 tasks): 8.48 %   simulated/real clock ratio: 0.866
+Battery: 12.6 %   mode: LOW POWER   energy consumed: 8744.2 units
+[265133 ms] Communication : TX packet #53 seq=259..264 summaries=3 samples=6 alarms=1 last_avg=25.40
+[265151 ms] Sensor        : seq=265 temp=26.0 C humidity=60 %
+[266018 ms] Sensor        : seq=266 temp=26.2 C humidity=61 %
+[266088 ms] Processing    : seq=265..266 n=2 avg=25.80 min=26.0 max=26.2 alarm=no
+[267018 ms] Sensor        : seq=267 temp=26.4 C humidity=62 %
+[268018 ms] Sensor        : seq=268 temp=26.6 C humidity=63 %
+[268088 ms] Processing    : seq=267..268 n=2 avg=26.20 min=26.4 max=26.6 alarm=YES
+[269017 ms] Sensor        : seq=269 temp=26.8 C humidity=64 %
+
+===== SYSTEM STATUS @ 270001 ms =====
+Task             Period   Jobs AvgRun(ms)  Misses   CPU(%)
+Sensor           1000 ms    270       20.1       0     1.74
+Processing       2000 ms    135       80.1       0     3.47
+Communication    5000 ms     53      150.1       0     2.55
+Logging         10000 ms     27       80.0       0     0.69
+Total CPU (4 tasks): 8.45 %   simulated/real clock ratio: 0.866
+Battery: 11.0 %   mode: LOW POWER   energy consumed: 8902.5 units
+[270109 ms] Communication : TX packet #54 seq=265..268 summaries=2 samples=4 alarms=1 last_avg=26.20
+[270126 ms] Sensor        : seq=270 temp=25.0 C humidity=60 %
+[270196 ms] Processing    : seq=269..270 n=2 avg=26.20 min=25.0 max=26.8 alarm=YES
+[270265 ms] Logging       : record #28 uptime=270 s sensorQ=0/16 processedQ=1/8
+[271018 ms] Sensor        : seq=271 temp=25.2 C humidity=61 %
+[272019 ms] Sensor        : seq=272 temp=25.4 C humidity=62 %
+[272088 ms] Processing    : seq=271..272 n=2 avg=25.80 min=25.2 max=25.4 alarm=no
+[273019 ms] Sensor        : seq=273 temp=25.6 C humidity=63 %
+[274018 ms] Sensor        : seq=274 temp=25.8 C humidity=64 %
+[274087 ms] Processing    : seq=273..274 n=2 avg=25.40 min=25.6 max=25.8 alarm=no
+
+===== SYSTEM STATUS @ 275001 ms =====
+Task             Period   Jobs AvgRun(ms)  Misses   CPU(%)
+Sensor           1000 ms    275       20.1       0     1.74
+Processing       2000 ms    138       80.1       0     3.48
+Communication    5000 ms     54      150.1       0     2.55
+Logging         10000 ms     28       80.0       0     0.71
+Total CPU (4 tasks): 8.48 %   simulated/real clock ratio: 0.866
+Battery: 9.2 %   mode: CRITICAL   energy consumed: 9075.2 units
+[275132 ms] Communication : TX packet #55 seq=269..274 summaries=3 samples=6 alarms=1 last_avg=25.40
+[275149 ms] Sensor        : seq=275 temp=26.0 C humidity=60 %
+[276019 ms] Sensor        : seq=276 temp=26.2 C humidity=61 %
+[276088 ms] Processing    : seq=275..276 n=2 avg=25.80 min=26.0 max=26.2 alarm=no
+[277018 ms] Sensor        : seq=277 temp=26.4 C humidity=62 %
+[278018 ms] Sensor        : seq=278 temp=26.6 C humidity=63 %
+[278087 ms] Processing    : seq=277..278 n=2 avg=26.20 min=26.4 max=26.6 alarm=YES
+[279018 ms] Sensor        : seq=279 temp=26.8 C humidity=64 %
+
+===== SYSTEM STATUS @ 280001 ms =====
+Task             Period   Jobs AvgRun(ms)  Misses   CPU(%)
+Sensor           1000 ms    280       20.1       0     1.74
+Processing       2000 ms    140       80.1       0     3.47
+Communication    5000 ms     55      150.1       0     2.55
+Logging         10000 ms     28       80.0       0     0.69
+Total CPU (4 tasks): 8.45 %   simulated/real clock ratio: 0.866
+Battery: 7.7 %   mode: CRITICAL   energy consumed: 9233.5 units
+[280133 ms] Communication : TX packet #56 seq=275..278 summaries=2 samples=4 alarms=1 last_avg=26.20
+[280151 ms] Sensor        : seq=280 temp=25.0 C humidity=60 %
+[280220 ms] Processing    : seq=279..280 n=2 avg=26.20 min=25.0 max=26.8 alarm=YES
+[280285 ms] Logging       : record #29 uptime=280 s sensorQ=0/16 processedQ=1/8
+[281018 ms] Sensor        : seq=281 temp=25.2 C humidity=61 %
+[282017 ms] Sensor        : seq=282 temp=25.4 C humidity=62 %
+[282087 ms] Processing    : seq=281..282 n=2 avg=25.80 min=25.2 max=25.4 alarm=no
+[283019 ms] Sensor        : seq=283 temp=25.6 C humidity=63 %
+[284018 ms] Sensor        : seq=284 temp=25.8 C humidity=64 %
+[284083 ms] Processing    : seq=283..284 n=2 avg=25.40 min=25.6 max=25.8 alarm=no
+
+===== SYSTEM STATUS @ 285001 ms =====
+Task             Period   Jobs AvgRun(ms)  Misses   CPU(%)
+Sensor           1000 ms    285       20.1       0     1.74
+Processing       2000 ms    143       80.1       0     3.48
+Communication    5000 ms     56      150.1       0     2.55
+Logging         10000 ms     29       80.0       0     0.71
+Total CPU (4 tasks): 8.48 %   simulated/real clock ratio: 0.866
+Battery: 5.9 %   mode: CRITICAL   energy consumed: 9406.2 units
+[285134 ms] Communication : TX packet #57 seq=279..284 summaries=3 samples=6 alarms=1 last_avg=25.40
+[285151 ms] Sensor        : seq=285 temp=26.0 C humidity=60 %
+[286018 ms] Sensor        : seq=286 temp=26.2 C humidity=61 %
+[286089 ms] Processing    : seq=285..286 n=2 avg=25.80 min=26.0 max=26.2 alarm=no
+[287019 ms] Sensor        : seq=287 temp=26.4 C humidity=62 %
+[288018 ms] Sensor        : seq=288 temp=26.6 C humidity=63 %
+[288088 ms] Processing    : seq=287..288 n=2 avg=26.20 min=26.4 max=26.6 alarm=YES
+[289018 ms] Sensor        : seq=289 temp=26.8 C humidity=64 %
+
+===== SYSTEM STATUS @ 290001 ms =====
+Task             Period   Jobs AvgRun(ms)  Misses   CPU(%)
+Sensor           1000 ms    290       20.1       0     1.74
+Processing       2000 ms    145       80.1       0     3.47
+Communication    5000 ms     57      150.1       0     2.55
+Logging         10000 ms     29       80.0       0     0.69
+Total CPU (4 tasks): 8.45 %   simulated/real clock ratio: 0.866
+Battery: 4.4 %   mode: CRITICAL   energy consumed: 9564.5 units
+[290136 ms] Communication : TX packet #58 seq=285..288 summaries=2 samples=4 alarms=1 last_avg=26.20
+[290154 ms] Sensor        : seq=290 temp=25.0 C humidity=60 %
+[290220 ms] Processing    : seq=289..290 n=2 avg=26.20 min=25.0 max=26.8 alarm=YES
+[290292 ms] Logging       : record #30 uptime=290 s sensorQ=0/16 processedQ=1/8
+[291019 ms] Sensor        : seq=291 temp=25.2 C humidity=61 %
+[292019 ms] Sensor        : seq=292 temp=25.4 C humidity=62 %
+[292091 ms] Processing    : seq=291..292 n=2 avg=25.80 min=25.2 max=25.4 alarm=no
+[293018 ms] Sensor        : seq=293 temp=25.6 C humidity=63 %
+[294018 ms] Sensor        : seq=294 temp=25.8 C humidity=64 %
+[294085 ms] Processing    : seq=293..294 n=2 avg=25.40 min=25.6 max=25.8 alarm=no
+
+===== SYSTEM STATUS @ 295001 ms =====
+Task             Period   Jobs AvgRun(ms)  Misses   CPU(%)
+Sensor           1000 ms    295       20.1       0     1.74
+Processing       2000 ms    148       80.1       0     3.48
+Communication    5000 ms     58      150.1       0     2.56
+Logging         10000 ms     30       80.0       0     0.71
+Total CPU (4 tasks): 8.48 %   simulated/real clock ratio: 0.866
+Battery: 2.6 %   mode: CRITICAL   energy consumed: 9737.2 units
+[295132 ms] Communication : TX packet #59 seq=289..294 summaries=3 samples=6 alarms=1 last_avg=25.40
+[295150 ms] Sensor        : seq=295 temp=26.0 C humidity=60 %
+[296018 ms] Sensor        : seq=296 temp=26.2 C humidity=61 %
+[296082 ms] Processing    : seq=295..296 n=2 avg=25.80 min=26.0 max=26.2 alarm=no
+[297017 ms] Sensor        : seq=297 temp=26.4 C humidity=62 %
+[298018 ms] Sensor        : seq=298 temp=26.6 C humidity=63 %
+[298087 ms] Processing    : seq=297..298 n=2 avg=26.20 min=26.4 max=26.6 alarm=YES
+[299018 ms] Sensor        : seq=299 temp=26.8 C humidity=64 %
+
+===== SYSTEM STATUS @ 300001 ms =====
+Task             Period   Jobs AvgRun(ms)  Misses   CPU(%)
+Sensor           1000 ms    300       20.1       0     1.74
+Processing       2000 ms    150       80.1       0     3.47
+Communication    5000 ms     59      150.1       0     2.56
+Logging         10000 ms     30       80.0       0     0.69
+Total CPU (4 tasks): 8.45 %   simulated/real clock ratio: 0.866
+Battery: 1.0 %   mode: CRITICAL   energy consumed: 9895.5 units
+[300130 ms] Communication : TX packet #60 seq=295..298 summaries=2 samples=4 alarms=1 last_avg=26.20
+[300148 ms] Sensor        : seq=300 temp=25.0 C humidity=60 %
+[300218 ms] Processing    : seq=299..300 n=2 avg=26.20 min=25.0 max=26.8 alarm=YES
+[300287 ms] Logging       : record #31 uptime=300 s sensorQ=0/16 processedQ=1/8
+[301019 ms] Sensor        : seq=301 temp=25.2 C humidity=61 %
+[302018 ms] Sensor        : seq=302 temp=25.4 C humidity=62 %
+[302087 ms] Processing    : seq=301..302 n=2 avg=25.80 min=25.2 max=25.4 alarm=no
+
+===== EXPERIMENT SUMMARY =====
+End reason        : battery depleted
+Simulated time    : 303.0 s
+Energy consumed   : 10017.4 units
+Battery remaining : 0.00 %
+Jobs (S/P/C/L)    : 303 / 152 / 60 / 31
+Deadline misses   : 0
+Average CPU       : 8.50 %

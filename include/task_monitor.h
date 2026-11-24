@@ -38,11 +38,18 @@ void TaskMonitor_Init(void);
 void TaskMonitor_JobBegin(TaskId id);
 void TaskMonitor_JobEnd(TaskId id);
 
+/* Call instead of JobEnd's counting when a wake-up found nothing to do:
+ * the empty wake-up is not counted as a job. Call it before TaskMonitor_JobEnd(). */
+void TaskMonitor_JobSkip(TaskId id);
+
 /* Replaces xTaskDelayUntil(): waits for the next period and records a deadline miss
  * if the job overran its period. */
 void TaskMonitor_WaitNextPeriod(TaskId id, TickType_t *lastWakeTime);
 
 const TaskInfo *TaskMonitor_Get(TaskId id);
+
+/* CPU time used by the four tasks as a percentage of real elapsed time since start */
+double TaskMonitor_TotalCpuPercent(void);
 
 /* Periodic status-report task */
 void TaskMonitor(void *pvParameters);

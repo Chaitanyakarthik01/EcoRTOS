@@ -7,6 +7,7 @@
 #include "app_config.h"
 #include "sim_work.h"
 #include "task_monitor.h"
+#include "energy_model.h"
 #include "sensor_task.h"
 
 /* Created in main.c: Sensor -> Processing */
@@ -27,6 +28,7 @@ void SensorTask(void *pvParameters)
         SensorData sample;
 
         simulate_cpu_work_ms(SENSOR_WORK_MS);
+        EnergyModel_ChargeJob(TASK_SENSOR);
 
         sample.sequence     = sequence++;
         sample.timestamp_ms = (uint32_t)(xTaskGetTickCount() * portTICK_PERIOD_MS);

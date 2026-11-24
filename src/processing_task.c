@@ -8,6 +8,7 @@
 #include "app_config.h"
 #include "sim_work.h"
 #include "task_monitor.h"
+#include "energy_model.h"
 #include "sensor_task.h"
 #include "processing_task.h"
 
@@ -64,6 +65,7 @@ void ProcessingTask(void *pvParameters)
             float sum = 0.0f;
 
             simulate_cpu_work_ms(PROCESSING_WORK_MS);   /* one job per wake-up */
+            EnergyModel_ChargeJob(TASK_PROCESSING);
 
             for (uint32_t i = 0; i < windowCount; i++) { sum += window[i]; }
 
@@ -87,6 +89,7 @@ void ProcessingTask(void *pvParameters)
         }
         else
         {
+            TaskMonitor_JobSkip(TASK_PROCESSING);   /* empty wake-up: not counted as a job */
             printf("[%6lu ms] Processing    : no new samples\n",
                    (unsigned long)(xTaskGetTickCount() * portTICK_PERIOD_MS));
         }
