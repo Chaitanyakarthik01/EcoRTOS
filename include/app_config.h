@@ -81,4 +81,13 @@
 #define ENERGY_MANAGER_PERIOD_MS    1000
 #define ENERGY_MANAGER_PRIORITY        5
 
+
+/* Adaptive policy (M6): energy pressure and utility-based slowing of tasks */
+#define ADAPT_MAX_STRETCH            4.0   /* the least important task may run up to 4x slower   */
+#define ADAPT_DISABLE_PRESSURE       0.5   /* least critical tasks are switched off above this   */
+#define ADAPT_DISABLE_CRITICALITY      1   /* criticality at or below which a task may be off    */
+#define ADAPT_CPU_LIMIT_PERCENT     60.0   /* CPU load above this adds energy pressure           */
+#define ADAPT_DEADLINE_PRESSURE      0.25  /* pressure added when a deadline was missed          */
+#define ADAPT_REPORT_EVERY_S          10   /* print a policy line this often (seconds)           */
+
 #endif

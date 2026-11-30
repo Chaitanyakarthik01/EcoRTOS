@@ -13,6 +13,7 @@
 #include "energy_model.h"
 #include "experiment_log.h"
 #include "energy_manager.h"
+#include "adaptive_policy.h"
 
 extern void CommunicationTask(void *pvParameters);
 extern void LoggingTask(void *pvParameters);
@@ -53,20 +54,21 @@ int main(int argc, char **argv)
         }
         else
         {
-            printf("Usage: %s [--csv file.csv] [--duration seconds] [--policy baseline|battery_aware]\n", argv[0]);
+            printf("Usage: %s [--csv file.csv] [--duration seconds] [--policy baseline|battery_aware|adaptive]\n", argv[0]);
             return 1;
         }
     }
 
-    if (strcmp(policyName, "baseline") != 0 && strcmp(policyName, "battery_aware") != 0)
+    if (strcmp(policyName, "baseline") != 0 && strcmp(policyName, "battery_aware") != 0 &&
+        strcmp(policyName, "adaptive") != 0)
     {
-        printf("Unknown policy: %s (use baseline or battery_aware)\n", policyName);
+        printf("Unknown policy: %s (use baseline, battery_aware or adaptive)\n", policyName);
         return 1;
     }
 
     setvbuf(stdout, NULL, _IOLBF, 0);   /* line-buffered: output survives pipes and Ctrl+C */
 
-    printf("\n=== EcoRTOS Simulation (M5) ===\n");
+    printf("\n=== EcoRTOS Simulation (M6) ===\n");
 
     TaskMonitor_Init();
     EnergyModel_Init();
@@ -95,6 +97,14 @@ int main(int argc, char **argv)
     if (strcmp(policyName, "battery_aware") == 0)
     {
         if (!create_task(EnergyManagerTask, "EnergyMgr", ENERGY_MANAGER_PRIORITY))
+        {
+            return 1;
+        }
+    }
+
+    if (strcmp(policyName, "adaptive") == 0)
+    {
+        if (!create_task(AdaptiveTask, "Adaptive", ENERGY_MANAGER_PRIORITY))
         {
             return 1;
         }

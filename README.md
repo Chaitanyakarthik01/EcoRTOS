@@ -10,7 +10,7 @@ implemented as a simulation on the FreeRTOS POSIX port (no physical hardware).
 - [x] M3 - Task monitoring: TaskInfo records, measured runtime, CPU utilization, status report
 - [x] M4 - Energy and battery model: activity-based energy, simulated battery, four energy states, baseline experiment
 - [x] M5 - Energy-aware scheduler: energy manager with a battery-aware policy
-- [ ] M6 - Adaptive energy policy
+- [x] M6 - Adaptive energy policy: pressure from battery, CPU load and deadlines; utility-based slowing (event-aware sampling to follow)
 - [ ] M7 - Experimental evaluation
 - [ ] M8 - Final system and report
 
@@ -314,3 +314,76 @@ Limitations:
 
 Data: `data/battery_aware.csv`; console output:
 `experiments/battery_aware/battery_aware_run.txt`.
+
+## M6 adaptive energy policy
+
+The adaptive policy (`--policy adaptive`) decides from more than the battery level.
+Once per second it combines five things: battery level, task criticality, estimated
+energy cost, CPU utilization and deadline misses.
+
+Step 1 - energy pressure, from 0 (relaxed) to 1 (severe):
+
+    battery term  = (100 - battery percent) / 100
+    CPU term      = how far the CPU load is above 60% (0 below 60%)
+    deadline term = 0.25 if a deadline was missed since the last check
+    pressure      = max(battery term, CPU term) + deadline term, limited to 0..1
+
+Step 2 - task utility, as defined in the handout:
+
+    utility    = criticality / energy per job
+    importance = utility / best utility      (1 = most worth keeping)
+
+| Task          | Criticality | Energy per job | Utility | Importance |
+|---------------|-------------|----------------|---------|------------|
+| Sensor        | 5           | 2.2            | 2.27    | 1.00       |
+| Processing    | 3           | 6.4            | 0.47    | 0.21       |
+| Communication | 5           | 34.5           | 0.14    | 0.06       |
+| Logging       | 1           | 8.0            | 0.12    | 0.05       |
+
+Step 3 - slow each task in proportion to how little it is worth:
+
+    period = nominal period x (1 + (4 - 1) x pressure x (1 - importance))
+
+The task with the best utility (the Sensor) always keeps its nominal period. A task
+whose criticality is 1 (Logging) is switched off once the pressure reaches 0.5. The
+settings (`ADAPT_*`) are in `include/app_config.h`; the logic is in
+`src/adaptive_policy.c`.
+
+Running the experiment:
+
+    ./build/ecortos --policy adaptive --csv data/adaptive.csv > experiments/adaptive/adaptive_run.txt
+
+Result (same battery, workload and energy model for all three policies):
+
+| Measure                 | Baseline      | Battery-aware | Adaptive      |
+|-------------------------|---------------|---------------|---------------|
+| Battery lifetime        | 303 s         | 334 s (+10%)  | 367 s (+21%)  |
+| Entered ENERGY SAVING   | 121 s         | 121 s         | 135 s         |
+| Entered LOW POWER       | 212 s         | 216 s         | 248 s         |
+| Entered CRITICAL        | 273 s         | 293 s         | 327 s         |
+| Jobs S / P / C / L      | 303/152/60/31 | 263/113/55/18 | 367/93/34/12  |
+| All jobs                | 546           | 449           | 506           |
+| Deadline misses         | 0             | 0             | 0             |
+| Average CPU             | 8.50%         | 6.42%         | 5.10%         |
+
+Observations:
+
+- The adaptive policy lasts longest (+21% over the baseline, about +10% over the
+  battery-aware policy) and does more jobs overall than the battery-aware policy.
+- It keeps sensing at full speed and gives up Communication (-43% packets),
+  Processing (-39%) and Logging (-61%) compared with the baseline.
+- The lifetime and job counts agreed with a calculation from the energy model made
+  before the run (368 s, 368 / 92 / 34 / 11 jobs).
+
+Limitations:
+
+- Data is sent less often (about every 18 s near the end instead of every 5 s). The
+  delay this causes has not been measured yet.
+- The radio has a low utility because it is expensive per job, so it is slowed even
+  though its criticality is 5; it is never switched off.
+- The CPU term and the deadline term were not active in this workload (CPU load
+  5 to 8%, no missed deadlines); only the battery term drove the decisions.
+- The parameters (maximum slowdown 4, switch-off pressure 0.5) are not tuned. One
+  run per policy so far.
+
+Data: `data/adaptive.csv`; console output: `experiments/adaptive/adaptive_run.txt`.
