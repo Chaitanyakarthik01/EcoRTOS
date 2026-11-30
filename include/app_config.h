@@ -76,4 +76,9 @@
 #define LOGGER_PERIOD_MS            1000
 #define LOGGER_PRIORITY                6
 
+
+/* Energy manager (M5): checks the energy state and applies the policy */
+#define ENERGY_MANAGER_PERIOD_MS    1000
+#define ENERGY_MANAGER_PRIORITY        5
+
 #endif

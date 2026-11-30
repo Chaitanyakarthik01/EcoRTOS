@@ -9,6 +9,8 @@
 #include "task_monitor.h"
 #include "energy_model.h"
 
+#define DISABLED_POLL_MS 100   /* how often a disabled task checks whether it was re-enabled */
+
 static TaskInfo  tasks[TASK_COUNT];
 static uint64_t  jobStartCpuUs[TASK_COUNT];   /* thread CPU clock at the start of the current job */
 static int       jobSkipped[TASK_COUNT];      /* 1 = this wake-up did no work, do not count it  */
@@ -72,11 +74,37 @@ void TaskMonitor_WaitNextPeriod(TaskId id, TickType_t *lastWakeTime)
     {
         tasks[id].deadline_misses++;
     }
+
+    /* A disabled task sleeps here until the energy manager enables it again,
+     * then restarts its period from the current time. */
+    if (!tasks[id].enabled)
+    {
+        while (!tasks[id].enabled)
+        {
+            vTaskDelay(pdMS_TO_TICKS(DISABLED_POLL_MS));
+        }
+        *lastWakeTime = xTaskGetTickCount();
+    }
 }
 
 const TaskInfo *TaskMonitor_Get(TaskId id)
 {
     return &tasks[id];
+}
+
+void TaskMonitor_SetPeriod(TaskId id, uint32_t periodMs)
+{
+    tasks[id].current_period_ms = periodMs;   /* takes effect at the next wake-up */
+}
+
+void TaskMonitor_SetEnabled(TaskId id, int enabled)
+{
+    tasks[id].enabled = enabled ? 1 : 0;
+}
+
+int TaskMonitor_IsEnabled(TaskId id)
+{
+    return tasks[id].enabled;
 }
 
 double TaskMonitor_TotalCpuPercent(void)

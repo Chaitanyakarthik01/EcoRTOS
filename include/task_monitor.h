@@ -48,6 +48,11 @@ void TaskMonitor_WaitNextPeriod(TaskId id, TickType_t *lastWakeTime);
 
 const TaskInfo *TaskMonitor_Get(TaskId id);
 
+/* Run-time control, used by the energy manager */
+void TaskMonitor_SetPeriod(TaskId id, uint32_t periodMs);
+void TaskMonitor_SetEnabled(TaskId id, int enabled);
+int  TaskMonitor_IsEnabled(TaskId id);
+
 /* CPU time used by the four tasks as a percentage of real elapsed time since start */
 double TaskMonitor_TotalCpuPercent(void);
 

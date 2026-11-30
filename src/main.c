@@ -12,6 +12,7 @@
 #include "task_monitor.h"
 #include "energy_model.h"
 #include "experiment_log.h"
+#include "energy_manager.h"
 
 extern void CommunicationTask(void *pvParameters);
 extern void LoggingTask(void *pvParameters);
@@ -33,6 +34,7 @@ static int create_task(TaskFunction_t fn, const char *name, UBaseType_t priority
 int main(int argc, char **argv)
 {
     const char *csvPath = NULL;
+    const char *policyName = "baseline";
     uint32_t    maxDurationSec = 0;
 
     for (int i = 1; i < argc; i++)
@@ -45,20 +47,31 @@ int main(int argc, char **argv)
         {
             maxDurationSec = (uint32_t)atoi(argv[++i]);
         }
+        else if (strcmp(argv[i], "--policy") == 0 && i + 1 < argc)
+        {
+            policyName = argv[++i];
+        }
         else
         {
-            printf("Usage: %s [--csv file.csv] [--duration seconds]\n", argv[0]);
+            printf("Usage: %s [--csv file.csv] [--duration seconds] [--policy baseline|battery_aware]\n", argv[0]);
             return 1;
         }
     }
 
+    if (strcmp(policyName, "baseline") != 0 && strcmp(policyName, "battery_aware") != 0)
+    {
+        printf("Unknown policy: %s (use baseline or battery_aware)\n", policyName);
+        return 1;
+    }
+
     setvbuf(stdout, NULL, _IOLBF, 0);   /* line-buffered: output survives pipes and Ctrl+C */
 
-    printf("\n=== EcoRTOS Simulation (M3) ===\n");
+    printf("\n=== EcoRTOS Simulation (M5) ===\n");
 
     TaskMonitor_Init();
     EnergyModel_Init();
     ExperimentLog_Init(csvPath, maxDurationSec);
+    ExperimentLog_SetPolicy(policyName);
 
     sensorQueue    = xQueueCreate(SENSOR_QUEUE_LENGTH,    sizeof(SensorData));
     processedQueue = xQueueCreate(PROCESSED_QUEUE_LENGTH, sizeof(ProcessedData));
@@ -78,6 +91,16 @@ int main(int argc, char **argv)
     {
         return 1;
     }
+
+    if (strcmp(policyName, "battery_aware") == 0)
+    {
+        if (!create_task(EnergyManagerTask, "EnergyMgr", ENERGY_MANAGER_PRIORITY))
+        {
+            return 1;
+        }
+    }
+
+    printf("Policy: %s\n", policyName);
 
     vTaskStartScheduler();
 

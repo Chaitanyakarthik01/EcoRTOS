@@ -8,6 +8,9 @@
  * (the run then ends only when the battery is depleted). */
 void ExperimentLog_Init(const char *csvPath, uint32_t maxDurationSec);
 
+/* Name of the policy being run, printed in the summary */
+void ExperimentLog_SetPolicy(const char *name);
+
 void ExperimentLogTask(void *pvParameters);
 
 #endif

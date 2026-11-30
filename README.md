@@ -9,7 +9,7 @@ implemented as a simulation on the FreeRTOS POSIX port (no physical hardware).
 - [x] M2 - Sensor-node pipeline: Sensor -> Processing -> Communication via queues, diagnostic Logging
 - [x] M3 - Task monitoring: TaskInfo records, measured runtime, CPU utilization, status report
 - [x] M4 - Energy and battery model: activity-based energy, simulated battery, four energy states, baseline experiment
-- [ ] M5 - Energy-aware scheduler
+- [x] M5 - Energy-aware scheduler: energy manager with a battery-aware policy
 - [ ] M6 - Adaptive energy policy
 - [ ] M7 - Experimental evaluation
 - [ ] M8 - Final system and report
@@ -254,3 +254,63 @@ Limitations:
 - A Processing job costs the same whatever the batch size.
 - The monitor and the experiment logger are not charged to the energy model.
 - The battery never recharges; the units are not mAh.
+
+## M5 energy-aware scheduling
+
+An energy manager task checks the energy state once per second. When the state
+changes, it applies the policy for the new state. The policy is selected with
+`--policy`: `baseline` (the default) leaves the tasks unchanged, and
+`battery_aware` starts the energy manager.
+
+Mechanism (as the handout asks to document): the manager changes the period of
+each task, or disables it, through the task monitor (`TaskMonitor_SetPeriod` and
+`TaskMonitor_SetEnabled`). A task uses its new period at its next wake-up. A
+disabled task sleeps and checks every 100 ms whether it has been enabled again.
+Task priorities are not changed.
+
+Policy (period of each task in each energy state):
+
+| Energy state  | Battery   | Sensor | Processing | Communication | Logging  |
+|---------------|-----------|--------|------------|---------------|----------|
+| NORMAL        | above 60% | 1 s    | 2 s        | 5 s           | 10 s     |
+| ENERGY SAVING | 30 to 60% | 1 s    | 3 s        | 5 s           | 20 s     |
+| LOW POWER     | 10 to 30% | 2 s    | 5 s        | 10 s          | disabled |
+| CRITICAL      | below 10% | 5 s    | 10 s       | 10 s          | disabled |
+
+The values follow the project handout. The handout leaves "reduced" Processing and
+"essential only" Communication in the CRITICAL state open; the 10 s periods for both
+are my own decision. The policy table is in `src/energy_manager.c`.
+
+Running the experiment:
+
+    ./build/ecortos --policy battery_aware --csv data/battery_aware.csv > experiments/battery_aware/battery_aware_run.txt
+
+Result (same battery, same workload, same energy model):
+
+| Measure                    | Baseline         | Battery-aware    |
+|----------------------------|------------------|------------------|
+| Battery lifetime           | 303 s            | 334 s (+10%)     |
+| Entered ENERGY SAVING      | 121 s            | 121 s            |
+| Entered LOW POWER          | 212 s            | 216 s            |
+| Entered CRITICAL           | 273 s            | 293 s            |
+| Jobs S / P / C / L         | 303/152/60/31    | 263/113/55/18    |
+| Deadline misses            | 0                | 0                |
+| Average CPU                | 8.50%            | 6.42%            |
+
+Observations:
+
+- The lifetime gain agrees with the prediction from the energy model (about 330 s).
+- The gain comes with less work: 18% fewer jobs overall (Sensor -13%, Processing -26%,
+  Communication -8%, Logging -42%). Lifetime must always be reported together with the
+  work done.
+- Idle power (20 units/s) is drawn in every state and no policy can reduce it, so most
+  of the energy in the model cannot be saved by scheduling alone.
+
+Limitations:
+
+- The energy manager's own CPU use is not charged to the energy model.
+- The policy table is fixed and has not been tuned. Only one run per policy so far.
+- Disabling and changing periods are the only mechanisms; priorities are unchanged.
+
+Data: `data/battery_aware.csv`; console output:
+`experiments/battery_aware/battery_aware_run.txt`.

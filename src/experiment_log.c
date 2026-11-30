@@ -13,6 +13,7 @@
 
 static FILE    *csv = NULL;
 static uint32_t maxDurationSec = 0;
+static const char *policyName = "baseline";
 
 static const char *mode_token(EnergyMode mode)
 {
@@ -54,6 +55,11 @@ void ExperimentLog_Init(const char *csvPath, uint32_t maxDuration)
     }
 }
 
+void ExperimentLog_SetPolicy(const char *name)
+{
+    policyName = name;
+}
+
 static void write_row(double timeS)
 {
     if (csv == NULL) { return; }
@@ -75,6 +81,7 @@ static void write_row(double timeS)
 static void finish(const char *reason, double timeS)
 {
     printf("\n===== EXPERIMENT SUMMARY =====\n");
+    printf("Policy            : %s\n", policyName);
     printf("End reason        : %s\n", reason);
     printf("Simulated time    : %.1f s\n", timeS);
     printf("Energy consumed   : %.1f units\n", EnergyModel_GetConsumed());
