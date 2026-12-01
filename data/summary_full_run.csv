@@ -1,0 +1,4 @@
+Policy,Time (s),Energy consumed,Battery remaining (%),Sensor jobs,Processing jobs,Communications,Logging jobs,All jobs,Deadline misses,Deadline miss rate (%),CPU utilization (%)
+Baseline,303.0,10017.4,0.0,303,152,60,31,546,0,0.0,8.5
+Battery-aware,334.0,10023.3,0.0,263,113,55,18,449,0,0.0,6.42
+Adaptive,367.0,10011.6,0.0,367,93,34,12,506,0,0.0,5.1

@@ -11,7 +11,7 @@ implemented as a simulation on the FreeRTOS POSIX port (no physical hardware).
 - [x] M4 - Energy and battery model: activity-based energy, simulated battery, four energy states, baseline experiment
 - [x] M5 - Energy-aware scheduler: energy manager with a battery-aware policy
 - [x] M6 - Adaptive energy policy: pressure from battery, CPU load and deadlines; utility-based slowing (event-aware sampling to follow)
-- [ ] M7 - Experimental evaluation
+- [x] M7 - Experimental evaluation: three policies compared on the same workload, tables and plots
 - [ ] M8 - Final system and report
 
 ## Environment
@@ -387,3 +387,71 @@ Limitations:
   run per policy so far.
 
 Data: `data/adaptive.csv`; console output: `experiments/adaptive/adaptive_run.txt`.
+
+## M7 evaluation
+
+All three policies run the same workload on the same battery and energy model.
+`python3 experiments/analyze.py` reads `data/baseline.csv`, `data/battery_aware.csv`
+and `data/adaptive.csv` and writes the tables below to `data/summary_same_duration.csv`
+and `data/summary_full_run.csv`, and the charts to `plots/`.
+
+Every run ends with an empty battery, so the total energy of a whole run is the same
+for every policy. Energy savings are therefore measured over the same duration
+(the first 300 s of each run); lifetime and total work are measured over the whole run.
+
+Same duration (first 300 s):
+
+| Measure                       | Baseline | Battery-aware | Adaptive |
+|-------------------------------|----------|---------------|----------|
+| Energy consumed (units)       | 9895.5   | 9166.5        | 8315.8   |
+| Energy saving vs baseline     | 0%       | 7.4%          | 16.0%    |
+| Battery remaining             | 1.05%    | 8.33%         | 16.84%   |
+| Sensor jobs                   | 300      | 257           | 300      |
+| Processing jobs               | 150      | 109           | 82       |
+| Communications                | 59       | 51            | 30       |
+| Logging jobs                  | 30       | 18            | 12       |
+| All jobs                      | 539      | 435           | 424      |
+| Deadline misses (rate)        | 0 (0%)   | 0 (0%)        | 0 (0%)   |
+| CPU utilization               | 8.45%    | 6.84%         | 5.39%    |
+
+Whole run (until the battery is empty):
+
+| Measure                       | Baseline | Battery-aware | Adaptive |
+|-------------------------------|----------|---------------|----------|
+| Battery lifetime              | 303 s    | 334 s (+10%)  | 367 s (+21%) |
+| Energy consumed (units)       | 10017.4  | 10023.3       | 10011.6  |
+| Sensor jobs                   | 303      | 263           | 367      |
+| Processing jobs               | 152      | 113           | 93       |
+| Communications                | 60       | 55            | 34       |
+| Logging jobs                  | 31       | 18            | 12       |
+| All jobs                      | 546      | 449           | 506      |
+| Deadline misses (rate)        | 0 (0%)   | 0 (0%)        | 0 (0%)   |
+| CPU utilization               | 8.50%    | 6.42%         | 5.10%    |
+
+Charts: `plots/battery.png` (battery level over time), `plots/energy.png` (cumulative
+energy), `plots/cpu.png` (CPU utilization), `plots/deadlines.png` (deadline misses)
+and `plots/jobs.png` (jobs completed per task).
+
+![Battery level over time](plots/battery.png)
+![Jobs completed per task](plots/jobs.png)
+
+Observations:
+
+- Over the same 300 s the adaptive policy used 16.0% less energy than the baseline
+  and the battery-aware policy 7.4% less. The adaptive node still had 16.84% of
+  its battery left, the baseline 1.05%.
+- Over the whole run the adaptive policy lasts 21% longer than the baseline and
+  completes 506 jobs against 546, including more sensor readings (367 against 303).
+  At the 300 s mark it has done fewer jobs than the other two, but it keeps running.
+- No deadline was missed under any policy, and the CPU load stays low (at most 8.5%).
+- Only the active part of the energy can be saved: idle power (20 units/s) is about
+  60% of the baseline's energy and is the same for every policy.
+
+Limitations:
+
+- One synthetic, deterministic workload and one run per policy. Repeating a run to
+  confirm identical numbers has not been done yet.
+- The delay that less frequent communication adds to data delivery is not measured.
+- The adaptive policy and the job comparison use the same criticality values, so the
+  comparison does not judge whether those values are right.
+- The policy parameters are not tuned.
