@@ -90,4 +90,8 @@
 #define ADAPT_DEADLINE_PRESSURE      0.25  /* pressure added when a deadline was missed          */
 #define ADAPT_REPORT_EVERY_S          10   /* print a policy line this often (seconds)           */
 
+
+/* Live demo view (--demo): print the system mode and task states this often (seconds) */
+#define DEMO_REPORT_EVERY_S           10
+
 #endif

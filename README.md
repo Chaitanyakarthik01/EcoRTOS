@@ -464,3 +464,33 @@ Limitations:
 - The adaptive policy and the job comparison use the same criticality values, so the
   comparison does not judge whether those values are right.
 - The policy parameters are not tuned.
+
+## M8 demonstration
+
+`./demo.sh` runs a complete demonstration in about three minutes. It shows the simulated
+battery draining while the battery-aware policy moves the system through its energy modes
+(NORMAL, ENERGY SAVING, LOW POWER, CRITICAL), with the state of every task at each mode.
+It then runs the baseline and the adaptive policy on the same battery and compares the
+three. It uses a small battery (1500 units by default) so that it is quick:
+
+    ./demo.sh            # battery of 1500 units
+    ./demo.sh 3000       # a different battery size
+
+Program options:
+
+    ./build/ecortos [--policy baseline|battery_aware|adaptive] [--battery units]
+                    [--csv file.csv] [--duration seconds] [--demo]
+
+`--battery units` overrides the battery size in `include/app_config.h` for one run, and
+`--demo` prints the live system view (every line starts with `DEMO `).
+
+Example demo result (battery of 1500 units, same workload for every policy):
+
+| Policy        | Lifetime | Jobs S / P / C / L | Deadline misses |
+|---------------|----------|--------------------|-----------------|
+| baseline      | 46 s     | 46 / 23 / 9 / 5    | 0               |
+| battery_aware | 50 s (+9%)  | 40 / 18 / 8 / 3 | 0               |
+| adaptive      | 55 s (+20%) | 55 / 15 / 5 / 3 | 0               |
+
+The ordering and the size of the gains agree with the full-size experiments (10000 units:
++10% and +21%), so the short demo is a fair stand-in for the six-minute runs.

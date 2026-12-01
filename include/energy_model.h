@@ -15,6 +15,10 @@ typedef enum
 
 void EnergyModel_Init(void);
 
+/* Overrides the battery size from app_config.h. Call before EnergyModel_Init(). */
+void   EnergyModel_SetCapacity(double units);
+double EnergyModel_GetCapacity(void);
+
 /* Charge the extra energy of one completed job (active CPU plus sensor/radio/log device) */
 void EnergyModel_ChargeJob(TaskId id);
 

@@ -10,6 +10,7 @@
 #include "app_config.h"
 #include "energy_model.h"
 
+static double     capacityUnits = BATTERY_CAPACITY_UNITS;   /* can be overridden at run time */
 static double     batteryUnits;
 static double     consumedUnits;
 static TickType_t lastIdleTick;
@@ -88,12 +89,12 @@ static void sync_idle_and_mode(void)
 
     lastIdleTick = now;
     charge(CPU_IDLE_POWER * seconds);
-    currentMode = next_mode(100.0 * batteryUnits / BATTERY_CAPACITY_UNITS, currentMode);
+    currentMode = next_mode(100.0 * batteryUnits / capacityUnits, currentMode);
 }
 
 void EnergyModel_Init(void)
 {
-    batteryUnits  = BATTERY_CAPACITY_UNITS;
+    batteryUnits  = capacityUnits;
     consumedUnits = 0.0;
     lastIdleTick  = xTaskGetTickCount();
     currentMode   = ENERGY_NORMAL;
@@ -104,7 +105,7 @@ void EnergyModel_ChargeJob(TaskId id)
     taskENTER_CRITICAL();
     sync_idle_and_mode();
     charge(EnergyModel_JobEnergy(id));
-    currentMode = next_mode(100.0 * batteryUnits / BATTERY_CAPACITY_UNITS, currentMode);
+    currentMode = next_mode(100.0 * batteryUnits / capacityUnits, currentMode);
     taskEXIT_CRITICAL();
 }
 
@@ -114,7 +115,7 @@ double EnergyModel_GetBattery(void)
 
     taskENTER_CRITICAL();
     sync_idle_and_mode();
-    percent = 100.0 * batteryUnits / BATTERY_CAPACITY_UNITS;
+    percent = 100.0 * batteryUnits / capacityUnits;
     taskEXIT_CRITICAL();
 
     return percent;
@@ -166,4 +167,14 @@ const char *EnergyModel_ModeName(EnergyMode mode)
         case ENERGY_CRITICAL:  return "CRITICAL";
         default:               return "UNKNOWN";
     }
+}
+
+void EnergyModel_SetCapacity(double units)
+{
+    capacityUnits = units;   /* call before EnergyModel_Init() */
+}
+
+double EnergyModel_GetCapacity(void)
+{
+    return capacityUnits;
 }

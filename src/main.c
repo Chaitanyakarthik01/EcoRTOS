@@ -14,6 +14,7 @@
 #include "experiment_log.h"
 #include "energy_manager.h"
 #include "adaptive_policy.h"
+#include "demo_view.h"
 
 extern void CommunicationTask(void *pvParameters);
 extern void LoggingTask(void *pvParameters);
@@ -36,6 +37,8 @@ int main(int argc, char **argv)
 {
     const char *csvPath = NULL;
     const char *policyName = "baseline";
+    double      batteryUnits = 0.0;   /* 0 = use the battery size from app_config.h */
+    int         showDemo = 0;         /* 1 = print the live system view */
     uint32_t    maxDurationSec = 0;
 
     for (int i = 1; i < argc; i++)
@@ -48,13 +51,26 @@ int main(int argc, char **argv)
         {
             maxDurationSec = (uint32_t)atoi(argv[++i]);
         }
+        else if (strcmp(argv[i], "--battery") == 0 && i + 1 < argc)
+        {
+            batteryUnits = atof(argv[++i]);
+            if (batteryUnits <= 0.0)
+            {
+                printf("Invalid battery size (use a positive number of units)\n");
+                return 1;
+            }
+        }
+        else if (strcmp(argv[i], "--demo") == 0)
+        {
+            showDemo = 1;
+        }
         else if (strcmp(argv[i], "--policy") == 0 && i + 1 < argc)
         {
             policyName = argv[++i];
         }
         else
         {
-            printf("Usage: %s [--csv file.csv] [--duration seconds] [--policy baseline|battery_aware|adaptive]\n", argv[0]);
+            printf("Usage: %s [--csv file.csv] [--duration seconds] [--policy baseline|battery_aware|adaptive] [--battery units] [--demo]\n", argv[0]);
             return 1;
         }
     }
@@ -71,6 +87,10 @@ int main(int argc, char **argv)
     printf("\n=== EcoRTOS Simulation (M6) ===\n");
 
     TaskMonitor_Init();
+    if (batteryUnits > 0.0)
+    {
+        EnergyModel_SetCapacity(batteryUnits);
+    }
     EnergyModel_Init();
     ExperimentLog_Init(csvPath, maxDurationSec);
     ExperimentLog_SetPolicy(policyName);
@@ -110,7 +130,16 @@ int main(int argc, char **argv)
         }
     }
 
+    if (showDemo)
+    {
+        if (!create_task(DemoViewTask, "Demo", ENERGY_MANAGER_PRIORITY))
+        {
+            return 1;
+        }
+    }
+
     printf("Policy: %s\n", policyName);
+    printf("Battery: %.0f units\n", EnergyModel_GetCapacity());
 
     vTaskStartScheduler();
 
