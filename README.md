@@ -412,7 +412,8 @@ Same duration (first 300 s):
 | Logging jobs                  | 30       | 18            | 12       |
 | All jobs                      | 539      | 435           | 424      |
 | Deadline misses (rate)        | 0 (0%)   | 0 (0%)        | 0 (0%)   |
-| CPU utilization               | 8.45%    | 6.84%         | 5.39%    |
+| CPU utilization, model        | 9.75%    | 7.65%         | 6.01%    |
+| CPU utilization, measured     | 8.45%    | 6.84%         | 5.39%    |
 
 Whole run (until the battery is empty):
 
@@ -426,10 +427,18 @@ Whole run (until the battery is empty):
 | Logging jobs                  | 31       | 18            | 12       |
 | All jobs                      | 546      | 449           | 506      |
 | Deadline misses (rate)        | 0 (0%)   | 0 (0%)        | 0 (0%)   |
-| CPU utilization               | 8.50%    | 6.42%         | 5.10%    |
+| CPU utilization, model        | 9.80%    | 7.18%         | 5.68%    |
+| CPU utilization, measured     | 8.50%    | 6.42%         | 5.10%    |
+
+CPU utilization is shown two ways. The model value is computed from the declared job
+costs and simulated time, so it does not depend on the computer; it is the one used
+for comparison. The measured value divides the CPU time actually used by real elapsed
+time. It is about 0.87 to 0.90 times the model value because the simulated clock runs
+slower than real time, by a slightly different amount in each run, so differences of
+less than about 0.5 points between runs are noise.
 
 Charts: `plots/battery.png` (battery level over time), `plots/energy.png` (cumulative
-energy), `plots/cpu.png` (CPU utilization), `plots/deadlines.png` (deadline misses)
+energy), `plots/cpu.png` (CPU utilization from the job costs and simulated time), `plots/deadlines.png` (deadline misses)
 and `plots/jobs.png` (jobs completed per task).
 
 ![Battery level over time](plots/battery.png)
@@ -443,7 +452,7 @@ Observations:
 - Over the whole run the adaptive policy lasts 21% longer than the baseline and
   completes 506 jobs against 546, including more sensor readings (367 against 303).
   At the 300 s mark it has done fewer jobs than the other two, but it keeps running.
-- No deadline was missed under any policy, and the CPU load stays low (at most 8.5%).
+- No deadline was missed under any policy, and the CPU load stays low (at most 9.8%).
 - Only the active part of the energy can be saved: idle power (20 units/s) is about
   60% of the baseline's energy and is the same for every policy.
 

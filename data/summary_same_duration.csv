@@ -1,4 +1,4 @@
-Policy,Time (s),Energy consumed,Battery remaining (%),Energy saving vs baseline (%),Sensor jobs,Processing jobs,Communications,Logging jobs,All jobs,Deadline misses,Deadline miss rate (%),CPU utilization (%)
-Baseline,300.0,9895.5,1.05,0.0,300,150,59,30,539,0,0.0,8.45
-Battery-aware,300.0,9166.5,8.33,7.3669849931787175,257,109,51,18,435,0,0.0,6.84
-Adaptive,300.0,8315.8,16.84,15.963821939265328,300,82,30,12,424,0,0.0,5.39
+Policy,Time (s),Energy consumed,Battery remaining (%),Energy saving vs baseline (%),Sensor jobs,Processing jobs,Communications,Logging jobs,All jobs,Deadline misses,Deadline miss rate (%),"CPU utilization, model (%)","CPU utilization, measured (%)"
+Baseline,300.0,9895.5,1.05,0.0,300,150,59,30,539,0,0.0,9.75,8.45
+Battery-aware,300.0,9166.5,8.33,7.3669849931787175,257,109,51,18,435,0,0.0,7.65,6.84
+Adaptive,300.0,8315.8,16.84,15.963821939265328,300,82,30,12,424,0,0.0,6.006666666666667,5.39

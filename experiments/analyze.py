@@ -21,6 +21,7 @@ RUNS = [("Baseline", "baseline.csv", "#6b7280"),
         ("Adaptive", "adaptive.csv", "#16a34a")]
 JOBS = ["sensor_jobs", "processing_jobs", "communication_jobs", "logging_jobs"]
 TASKS = ["Sensor", "Processing", "Communication", "Logging"]
+COSTS_MS = [20, 80, 150, 80]     # job costs from include/app_config.h (Sensor, Processing, Communication, Logging)
 COMPARE_AT_S = 300               # common duration; lowered automatically if a run is shorter
 
 
@@ -32,6 +33,10 @@ def load():
             sys.exit("Missing %s - run that experiment first." % path)
         df = pd.read_csv(path)
         df["total_jobs"] = df[JOBS].sum(axis=1)
+        # CPU utilization from the declared job costs and simulated time: it does not depend on
+        # the speed of the computer or on how fast the simulated clock ran in that run.
+        busy_ms = df[JOBS].mul(COSTS_MS, axis=1).sum(axis=1)
+        df["cpu_model_pct"] = 100.0 * busy_ms / (df["time_s"].replace(0, float("nan")) * 1000.0)
         runs[name] = df
     return runs
 
@@ -62,7 +67,8 @@ def summarise(runs, t):
             "All jobs": int(total),
             "Deadline misses": int(r["deadline_misses"]),
             "Deadline miss rate (%)": 100.0 * r["deadline_misses"] / total if total else 0.0,
-            "CPU utilization (%)": r["cpu_total_pct"],
+            "CPU utilization, model (%)": r["cpu_model_pct"],
+            "CPU utilization, measured (%)": r["cpu_total_pct"],
         })
     return pd.DataFrame(rows)
 
@@ -143,8 +149,9 @@ def main():
               "battery.png", marks=[60, 30, 10])
     line_plot(runs, "energy_consumed", "Energy consumed (units)", "Cumulative energy consumed",
               "energy.png")
-    line_plot(runs, "cpu_total_pct", "CPU utilization (%)", "CPU utilization (average since start)",
-              "cpu.png", start=5)
+    line_plot(runs, "cpu_model_pct", "CPU utilization (%)",
+              "CPU utilization (from job costs and simulated time, average since start)",
+              "cpu.png", start=20)
     bar_plots(runs)
     print("\nWrote 5 plots to %s/ and 2 summary tables to %s/" % (PLOTS, DATA))
 
