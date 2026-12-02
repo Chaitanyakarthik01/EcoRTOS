@@ -3,6 +3,46 @@
 OS-level adaptive energy management for resource-constrained sensor nodes,
 implemented as a simulation on the FreeRTOS POSIX port (no physical hardware).
 
+## Overview
+
+EcoRTOS asks whether an operating-system scheduler can make a battery-powered sensor node
+last longer by adapting how often its tasks run. It is a simulation on the FreeRTOS POSIX
+port: a four-task sensor node (Sensor, Processing, Communication, Logging) with a monitoring
+layer, an activity-based energy model and a simulated battery. Three policies are compared
+on the same workload: a fixed baseline, a battery-aware policy and an adaptive
+energy-utility policy. Energy is in abstract simulation units; the results are not
+measurements of a physical device.
+
+Results at a glance (simulated battery of 10000 units):
+
+| Policy        | Battery lifetime | Energy saved in the first 300 s | Deadline misses |
+|---------------|------------------|---------------------------------|-----------------|
+| baseline      | 303 s            | 0%                              | 0               |
+| battery_aware | 334 s (+10%)     | 7.4%                            | 0               |
+| adaptive      | 367 s (+21%)     | 16.0%                           | 0               |
+
+The longer life is paid for with less work (fewer jobs, less frequent communication);
+see the M6 and M7 sections below for the full tables.
+
+## Quick start
+
+    # 1. Get the FreeRTOS kernel (V11.3.1) and tell make where it is
+    git clone --depth 1 --branch V11.3.1 https://github.com/FreeRTOS/FreeRTOS-Kernel.git ../FreeRTOS-Kernel
+    export FREERTOS_DIR=$PWD/../FreeRTOS-Kernel
+
+    # 2. Build and run the three-minute demonstration
+    make
+    ./demo.sh
+
+    # 3. Reproduce the full experiments (about 6 minutes of real time each)
+    ./build/ecortos --policy baseline      --csv data/baseline.csv      > experiments/baseline/baseline_run.txt
+    ./build/ecortos --policy battery_aware --csv data/battery_aware.csv > experiments/battery_aware/battery_aware_run.txt
+    ./build/ecortos --policy adaptive      --csv data/adaptive.csv      > experiments/adaptive/adaptive_run.txt
+    python3 experiments/analyze.py
+
+Needs Linux (tested on Ubuntu 24.04 under WSL2), GCC, Make, and Python 3 with pandas and
+matplotlib for the analysis script.
+
 ## Status
 
 - [x] M1 - FreeRTOS foundation: four periodic tasks, priorities, simulated CPU work
@@ -12,7 +52,7 @@ implemented as a simulation on the FreeRTOS POSIX port (no physical hardware).
 - [x] M5 - Energy-aware scheduler: energy manager with a battery-aware policy
 - [x] M6 - Adaptive energy policy: pressure from battery, CPU load and deadlines; utility-based slowing (event-aware sampling to follow)
 - [x] M7 - Experimental evaluation: three policies compared on the same workload, tables and plots
-- [ ] M8 - Final system and report
+- [x] M8 - Final system, demonstration and report
 
 ## Environment
 
@@ -78,11 +118,12 @@ that its results do not depend on this ratio.
 
     src/          application and energy-management sources
     include/      headers and configuration (app_config.h, FreeRTOSConfig.h)
-    experiments/  baseline, battery_aware, adaptive
+    experiments/  console output of each run, and analyze.py (tables and charts)
     data/         CSV logs produced by experiments
     plots/        generated figures
-    tests/        tests
-    docs/         milestone reports and final report
+    tests/        repeatability.sh (repeatability check)
+    docs/         milestone traces and the final report
+    demo.sh       three-minute demonstration
 
 ## M2 sensor-node pipeline
 
