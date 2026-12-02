@@ -494,3 +494,26 @@ Example demo result (battery of 1500 units, same workload for every policy):
 
 The ordering and the size of the gains agree with the full-size experiments (10000 units:
 +10% and +21%), so the short demo is a fair stand-in for the six-minute runs.
+
+## Validation
+
+`tests/repeatability.sh` runs each policy several times on the same battery and compares
+lifetime and job counts. The workload (a fixed formula) and the energy model (declared
+job costs and simulated time) are deterministic, so repeated runs should agree.
+
+    tests/repeatability.sh 600 3      # battery of 600 units, 3 runs per policy
+
+Result (3 runs per policy, battery of 600 units): every policy gave identical results.
+
+| Policy        | Lifetime in each of the 3 runs | Jobs S / P / C / L | Result    |
+|---------------|--------------------------------|--------------------|-----------|
+| baseline      | 19.0, 19.0, 19.0 s             | 19 / 10 / 3 / 2    | identical |
+| battery_aware | 20.0, 20.0, 20.0 s             | 17 / 8 / 3 / 2     | identical |
+| adaptive      | 22.0, 22.0, 22.0 s             | 22 / 7 / 2 / 2     | identical |
+
+Limits of this check: three runs per policy, a small battery, and lifetime compared to
+the second. The full-size runs (10000 units) were not repeated.
+
+Other checks made during development: the energy model's hand calculation predicted the
+lifetime of each full run within about 1 s (302, 334 and 368 s predicted; 303, 334 and
+367 s measured), and no policy missed a deadline in any run.
