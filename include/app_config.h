@@ -94,4 +94,9 @@
 /* Live demo view (--demo): print the system mode and task states this often (seconds) */
 #define DEMO_REPORT_EVERY_S           10
 
+
+/* Recorded data (--data): one recorded value per simulated second
+ * (hourly data, so one simulated second stands for one hour) */
+#define DATA_MS_PER_VALUE           1000
+
 #endif

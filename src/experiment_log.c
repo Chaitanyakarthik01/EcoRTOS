@@ -10,6 +10,7 @@
 #include "energy_model.h"
 #include "task_monitor.h"
 #include "experiment_log.h"
+#include "processing_task.h"
 
 static FILE    *csv = NULL;
 static uint32_t maxDurationSec = 0;
@@ -92,6 +93,7 @@ static void finish(const char *reason, double timeS)
            (unsigned long)TaskMonitor_Get(TASK_COMMUNICATION)->executions,
            (unsigned long)TaskMonitor_Get(TASK_LOGGING)->executions);
     printf("Deadline misses   : %lu\n", total_misses());
+    printf("Alarm readings    : %lu\n", ProcessingTask_AlarmReadings());
     printf("Average CPU       : %.2f %%\n", TaskMonitor_TotalCpuPercent());
 
     if (csv != NULL) { fclose(csv); }

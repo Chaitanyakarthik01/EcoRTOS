@@ -16,6 +16,19 @@
 extern QueueHandle_t sensorQueue;      /* Sensor     -> Processing    */
 extern QueueHandle_t processedQueue;   /* Processing -> Communication */
 
+static float         alarmThreshold = ALARM_TEMPERATURE_C;
+static unsigned long alarmReadings  = 0;
+
+void ProcessingTask_SetAlarmThreshold(float value)
+{
+    alarmThreshold = value;
+}
+
+unsigned long ProcessingTask_AlarmReadings(void)
+{
+    return alarmReadings;
+}
+
 void ProcessingTask(void *pvParameters)
 {
     TickType_t lastWakeTime = xTaskGetTickCount();
@@ -53,7 +66,7 @@ void ProcessingTask(void *pvParameters)
 
             if (sample.temperature < result.min_temperature) { result.min_temperature = sample.temperature; }
             if (sample.temperature > result.max_temperature) { result.max_temperature = sample.temperature; }
-            if (sample.temperature > ALARM_TEMPERATURE_C)    { result.alarm = 1; }
+            if (sample.temperature > alarmThreshold)         { result.alarm = 1; alarmReadings++; }
 
             window[windowIndex] = sample.temperature;
             windowIndex = (windowIndex + 1) % PROCESSING_AVG_WINDOW;

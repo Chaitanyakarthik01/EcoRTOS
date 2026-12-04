@@ -9,6 +9,7 @@
 #include "task_monitor.h"
 #include "energy_model.h"
 #include "sensor_task.h"
+#include "data_source.h"
 
 /* Created in main.c: Sensor -> Processing */
 extern QueueHandle_t sensorQueue;
@@ -33,14 +34,23 @@ void SensorTask(void *pvParameters)
         sample.sequence     = sequence++;
         sample.timestamp_ms = (uint32_t)(xTaskGetTickCount() * portTICK_PERIOD_MS);
 
-        /* Deterministic simulated values: repeatable across runs and policies */
-        sample.temperature = 25.0f + (float)(sample.sequence % 10) * 0.2f;
-        sample.humidity    = 60.0f + (float)(sample.sequence % 5);
+        if (DataSource_Active())
+        {
+            /* Recorded real (modelled) value for the current simulated time */
+            sample.temperature = DataSource_At(sample.timestamp_ms);
+            sample.humidity    = 0.0f;
+        }
+        else
+        {
+            /* Deterministic simulated values: repeatable across runs and policies */
+            sample.temperature = 25.0f + (float)(sample.sequence % 10) * 0.2f;
+            sample.humidity    = 60.0f + (float)(sample.sequence % 5);
+        }
 
         /* Do not block: a full queue means Processing is behind, so drop and count */
         if (xQueueSend(sensorQueue, &sample, 0) == pdPASS)
         {
-            printf("[%6lu ms] Sensor        : seq=%lu temp=%.1f C humidity=%.0f %%\n",
+            printf("[%6lu ms] Sensor        : seq=%lu value=%.1f humidity=%.0f\n",
                    (unsigned long)sample.timestamp_ms,
                    (unsigned long)sample.sequence,
                    sample.temperature, sample.humidity);

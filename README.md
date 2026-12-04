@@ -558,3 +558,34 @@ the second. The full-size runs (10000 units) were not repeated.
 Other checks made during development: the energy model's hand calculation predicted the
 lifetime of each full run within about 1 s (302, 334 and 368 s predicted; 303, 334 and
 367 s measured), and no policy missed a deadline in any run.
+
+## Recorded data (real, modelled values)
+
+Air-quality values for three cities were downloaded once from the Open-Meteo Air Quality API
+and saved in `data/real/`: hourly PM2.5 (fine dust, ug/m3) for Delhi, Hyderabad and
+Reykjavik, 92 days from 2 September to 2 December 2026 (2208 values each).
+
+| City      | Average | Highest | Hours above 35.5 ug/m3 |
+|-----------|---------|---------|------------------------|
+| Delhi     | 84.5    | 282.2   | 87%                    |
+| Hyderabad | 30.9    | 82.0    | 37%                    |
+| Reykjavik | 2.4     | 7.9     | 0%                     |
+
+These are modelled values from an atmospheric model (the Copernicus Atmosphere Monitoring
+Service, CAMS, accessed through Open-Meteo), not measurements from a sensor at each
+location. The global model is coarse (about 45 km, a few hours apart), so fine detail within
+a few hours is smoothed. Data credit: Open-Meteo.com Air Quality API, based on CAMS
+information; used here for a non-commercial study. 35.5 ug/m3 is the level at which the US
+air quality index starts to call PM2.5 unhealthy for sensitive groups; the alarm here uses
+hourly values, so it is an approximation of that scale.
+
+Preparing the data and replaying it:
+
+    python3 experiments/prepare_data.py data/real/delhi_raw.csv data/real/delhi_pm25.txt
+    ./build/ecortos --policy baseline --data data/real/delhi_pm25.txt --alarm 35.5
+
+How the replay works: one recorded value per simulated second (the data is hourly, so one
+second stands for one hour). The Sensor reads the value for the current simulated time, not
+the next value in the list, so a policy that samples less often skips hours of data and can
+miss short events. `--offset n` skips the first n values, and `--alarm value` sets the alarm
+limit. The end-of-run summary shows how many alarm-level readings the node actually saw.

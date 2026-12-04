@@ -15,6 +15,7 @@
 #include "energy_manager.h"
 #include "adaptive_policy.h"
 #include "demo_view.h"
+#include "data_source.h"
 
 extern void CommunicationTask(void *pvParameters);
 extern void LoggingTask(void *pvParameters);
@@ -39,6 +40,9 @@ int main(int argc, char **argv)
     const char *policyName = "baseline";
     double      batteryUnits = 0.0;   /* 0 = use the battery size from app_config.h */
     int         showDemo = 0;         /* 1 = print the live system view */
+    const char *dataPath = NULL;      /* recorded values to replay (see --data) */
+    unsigned    dataOffset = 0;       /* skip this many values at the start of the file */
+    float       alarmThreshold = -1.0f;   /* negative = keep the default from app_config.h */
     uint32_t    maxDurationSec = 0;
 
     for (int i = 1; i < argc; i++)
@@ -60,6 +64,18 @@ int main(int argc, char **argv)
                 return 1;
             }
         }
+        else if (strcmp(argv[i], "--data") == 0 && i + 1 < argc)
+        {
+            dataPath = argv[++i];
+        }
+        else if (strcmp(argv[i], "--offset") == 0 && i + 1 < argc)
+        {
+            dataOffset = (unsigned)atoi(argv[++i]);
+        }
+        else if (strcmp(argv[i], "--alarm") == 0 && i + 1 < argc)
+        {
+            alarmThreshold = (float)atof(argv[++i]);
+        }
         else if (strcmp(argv[i], "--demo") == 0)
         {
             showDemo = 1;
@@ -70,7 +86,7 @@ int main(int argc, char **argv)
         }
         else
         {
-            printf("Usage: %s [--csv file.csv] [--duration seconds] [--policy baseline|battery_aware|adaptive] [--battery units] [--demo]\n", argv[0]);
+            printf("Usage: %s [--csv file.csv] [--duration seconds] [--policy baseline|battery_aware|adaptive] [--battery units] [--demo] [--data file] [--offset hours] [--alarm value]\n", argv[0]);
             return 1;
         }
     }
@@ -140,6 +156,24 @@ int main(int argc, char **argv)
 
     printf("Policy: %s\n", policyName);
     printf("Battery: %.0f units\n", EnergyModel_GetCapacity());
+
+    if (alarmThreshold >= 0.0f)
+    {
+        ProcessingTask_SetAlarmThreshold(alarmThreshold);
+        printf("Alarm threshold: %.1f\n", alarmThreshold);
+    }
+
+    if (dataPath != NULL)
+    {
+        int n = DataSource_Load(dataPath, dataOffset);
+
+        if (n <= 0)
+        {
+            printf("ERROR: could not read values from %s\n", dataPath);
+            return 1;
+        }
+        printf("Data: %s (%d values from value number %u, one value per simulated second)\n", dataPath, n, dataOffset);
+    }
 
     vTaskStartScheduler();
 

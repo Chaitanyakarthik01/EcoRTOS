@@ -18,4 +18,10 @@ typedef struct
 
 void ProcessingTask(void *pvParameters);
 
+/* Overrides ALARM_TEMPERATURE_C from app_config.h (used with recorded data) */
+void ProcessingTask_SetAlarmThreshold(float value);
+
+/* Number of readings above the alarm limit that Processing has seen */
+unsigned long ProcessingTask_AlarmReadings(void);
+
 #endif
