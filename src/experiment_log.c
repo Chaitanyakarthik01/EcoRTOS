@@ -11,6 +11,7 @@
 #include "task_monitor.h"
 #include "experiment_log.h"
 #include "processing_task.h"
+#include "alert_state.h"
 
 static FILE    *csv = NULL;
 static uint32_t maxDurationSec = 0;
@@ -83,6 +84,7 @@ static void finish(const char *reason, double timeS)
 {
     printf("\n===== EXPERIMENT SUMMARY =====\n");
     printf("Policy            : %s\n", policyName);
+    printf("Event mode        : %s\n", AlertState_EventMode() ? "on" : "off");
     printf("End reason        : %s\n", reason);
     printf("Simulated time    : %.1f s\n", timeS);
     printf("Energy consumed   : %.1f units\n", EnergyModel_GetConsumed());
@@ -94,6 +96,10 @@ static void finish(const char *reason, double timeS)
            (unsigned long)TaskMonitor_Get(TASK_LOGGING)->executions);
     printf("Deadline misses   : %lu\n", total_misses());
     printf("Alarm readings    : %lu\n", ProcessingTask_AlarmReadings());
+    printf("Alarm episodes    : %lu seen by the node\n", AlertState_Episodes());
+    printf("Episodes alerted  : %lu of %lu\n", AlertState_Alerts(), AlertState_Episodes());
+    printf("Alert delay       : average %.1f s, longest %.1f s (episode start to first alert)\n",
+           AlertState_AvgDelayMs() / 1000.0, (double)AlertState_MaxDelayMs() / 1000.0);
     printf("Average CPU       : %.2f %%\n", TaskMonitor_TotalCpuPercent());
 
     if (csv != NULL) { fclose(csv); }

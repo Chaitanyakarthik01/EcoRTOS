@@ -11,22 +11,20 @@
 #include "energy_model.h"
 #include "sensor_task.h"
 #include "processing_task.h"
+#include "alert_state.h"
 
 /* Created in main.c */
 extern QueueHandle_t sensorQueue;      /* Sensor     -> Processing    */
 extern QueueHandle_t processedQueue;   /* Processing -> Communication */
 
-static float         alarmThreshold = ALARM_TEMPERATURE_C;
-static unsigned long alarmReadings  = 0;
-
 void ProcessingTask_SetAlarmThreshold(float value)
 {
-    alarmThreshold = value;
+    AlertState_SetThreshold(value);
 }
 
 unsigned long ProcessingTask_AlarmReadings(void)
 {
-    return alarmReadings;
+    return AlertState_Readings();
 }
 
 void ProcessingTask(void *pvParameters)
@@ -53,6 +51,8 @@ void ProcessingTask(void *pvParameters)
         result.min_temperature = FLT_MAX;
         result.max_temperature = -FLT_MAX;
         result.alarm = 0;
+        result.first_alarm_ms = 0;
+        result.last_alarm_ms  = 0;
 
         /* Drain everything that arrived since the last wake-up (non-blocking) */
         while (xQueueReceive(sensorQueue, &sample, 0) == pdPASS)
@@ -66,7 +66,12 @@ void ProcessingTask(void *pvParameters)
 
             if (sample.temperature < result.min_temperature) { result.min_temperature = sample.temperature; }
             if (sample.temperature > result.max_temperature) { result.max_temperature = sample.temperature; }
-            if (sample.temperature > alarmThreshold)         { result.alarm = 1; alarmReadings++; }
+            if (sample.temperature > AlertState_Threshold())
+            {
+                if (!result.alarm) { result.first_alarm_ms = sample.timestamp_ms; }
+                result.last_alarm_ms = sample.timestamp_ms;
+                result.alarm = 1;
+            }
 
             window[windowIndex] = sample.temperature;
             windowIndex = (windowIndex + 1) % PROCESSING_AVG_WINDOW;

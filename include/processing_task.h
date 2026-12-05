@@ -14,6 +14,8 @@ typedef struct
     float    min_temperature;      /* minimum temperature in this batch        */
     float    max_temperature;      /* maximum temperature in this batch        */
     int      alarm;                /* 1 if the threshold was exceeded          */
+    uint32_t first_alarm_ms;       /* time of the first alarm reading in the batch (0 = none) */
+    uint32_t last_alarm_ms;        /* time of the last alarm reading in the batch (0 = none)  */
 } ProcessedData;
 
 void ProcessingTask(void *pvParameters);

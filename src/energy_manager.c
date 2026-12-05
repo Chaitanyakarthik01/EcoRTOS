@@ -15,6 +15,7 @@
 #include "energy_model.h"
 #include "task_monitor.h"
 #include "energy_manager.h"
+#include "alert_state.h"
 
 static const uint32_t policy[4][TASK_COUNT] =
 {
@@ -47,6 +48,7 @@ void EnergyManagerTask(void *pvParameters)
 {
     TickType_t lastWakeTime = xTaskGetTickCount();
     EnergyMode applied      = ENERGY_NORMAL;
+    int        overlayOn    = 0;
 
     (void) pvParameters;
 
@@ -66,6 +68,33 @@ void EnergyManagerTask(void *pvParameters)
 
             apply_policy(mode);
             applied = mode;
+        }
+
+        if (AlertState_EventMode())
+        {
+            int active = AlertState_Active((uint32_t)(xTaskGetTickCount() * portTICK_PERIOD_MS),
+                                           ALERT_HOLD_S * 1000U);
+
+            if (active)
+            {
+                /* An alarm was seen recently: keep the important tasks at their normal rates */
+                for (int i = 0; i < TASK_COUNT; i++)
+                {
+                    const TaskInfo *t = TaskMonitor_Get((TaskId)i);
+
+                    if (t->criticality >= 3)
+                    {
+                        TaskMonitor_SetPeriod((TaskId)i, t->period_ms);
+                        TaskMonitor_SetEnabled((TaskId)i, 1);
+                    }
+                }
+                overlayOn = 1;
+            }
+            else if (overlayOn)
+            {
+                apply_policy(applied);   /* the alarm is over: back to the energy-saving schedule */
+                overlayOn = 0;
+            }
         }
 
         (void) xTaskDelayUntil(&lastWakeTime, pdMS_TO_TICKS(ENERGY_MANAGER_PERIOD_MS));

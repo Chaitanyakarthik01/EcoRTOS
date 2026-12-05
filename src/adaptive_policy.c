@@ -22,6 +22,7 @@
 #include "energy_model.h"
 #include "task_monitor.h"
 #include "adaptive_policy.h"
+#include "alert_state.h"
 
 static double utility[TASK_COUNT];      /* criticality / energy per job                  */
 static double importance[TASK_COUNT];   /* utility relative to the best task, 0 to 1     */
@@ -98,6 +99,11 @@ void AdaptiveTask(void *pvParameters)
 
         lastMisses = misses;
 
+        /* Event mode: while an alarm is active, the important tasks keep their normal periods */
+        int eventHold = AlertState_EventMode() &&
+                        AlertState_Active((uint32_t)(xTaskGetTickCount() * portTICK_PERIOD_MS),
+                                          ALERT_HOLD_S * 1000U);
+
         for (int i = 0; i < TASK_COUNT; i++)
         {
             const TaskInfo *t = TaskMonitor_Get((TaskId)i);
@@ -109,6 +115,11 @@ void AdaptiveTask(void *pvParameters)
             else
             {
                 double stretch = 1.0 + (ADAPT_MAX_STRETCH - 1.0) * pressure * (1.0 - importance[i]);
+
+                if (eventHold && t->criticality >= 3)
+                {
+                    stretch = 1.0;
+                }
 
                 TaskMonitor_SetPeriod((TaskId)i, (uint32_t)((double)t->period_ms * stretch + 0.5));
                 TaskMonitor_SetEnabled((TaskId)i, 1);

@@ -16,6 +16,7 @@
 #include "adaptive_policy.h"
 #include "demo_view.h"
 #include "data_source.h"
+#include "alert_state.h"
 
 extern void CommunicationTask(void *pvParameters);
 extern void LoggingTask(void *pvParameters);
@@ -40,6 +41,7 @@ int main(int argc, char **argv)
     const char *policyName = "baseline";
     double      batteryUnits = 0.0;   /* 0 = use the battery size from app_config.h */
     int         showDemo = 0;         /* 1 = print the live system view */
+    int         eventMode = 0;        /* 1 = keep important tasks at normal rates during alarms */
     const char *dataPath = NULL;      /* recorded values to replay (see --data) */
     unsigned    dataOffset = 0;       /* skip this many values at the start of the file */
     float       alarmThreshold = -1.0f;   /* negative = keep the default from app_config.h */
@@ -76,6 +78,10 @@ int main(int argc, char **argv)
         {
             alarmThreshold = (float)atof(argv[++i]);
         }
+        else if (strcmp(argv[i], "--events") == 0)
+        {
+            eventMode = 1;
+        }
         else if (strcmp(argv[i], "--demo") == 0)
         {
             showDemo = 1;
@@ -86,7 +92,7 @@ int main(int argc, char **argv)
         }
         else
         {
-            printf("Usage: %s [--csv file.csv] [--duration seconds] [--policy baseline|battery_aware|adaptive] [--battery units] [--demo] [--data file] [--offset hours] [--alarm value]\n", argv[0]);
+            printf("Usage: %s [--csv file.csv] [--duration seconds] [--policy baseline|battery_aware|adaptive] [--battery units] [--demo] [--data file] [--offset hours] [--alarm value] [--events]\n", argv[0]);
             return 1;
         }
     }
@@ -156,6 +162,11 @@ int main(int argc, char **argv)
 
     printf("Policy: %s\n", policyName);
     printf("Battery: %.0f units\n", EnergyModel_GetCapacity());
+    if (eventMode)
+    {
+        AlertState_SetEventMode(1);
+        printf("Event mode: on (alarm hold %d s)\n", ALERT_HOLD_S);
+    }
 
     if (alarmThreshold >= 0.0f)
     {

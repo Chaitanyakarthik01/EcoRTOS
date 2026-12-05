@@ -99,4 +99,8 @@
  * (hourly data, so one simulated second stands for one hour) */
 #define DATA_MS_PER_VALUE           1000
 
+/* Event mode (--events): after an alarm reading, Sensor, Processing and Communication keep their
+ * normal periods for this many seconds, whatever the energy policy says */
+#define ALERT_HOLD_S                  12
+
 #endif

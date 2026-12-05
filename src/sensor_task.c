@@ -10,6 +10,7 @@
 #include "energy_model.h"
 #include "sensor_task.h"
 #include "data_source.h"
+#include "alert_state.h"
 
 /* Created in main.c: Sensor -> Processing */
 extern QueueHandle_t sensorQueue;
@@ -46,6 +47,8 @@ void SensorTask(void *pvParameters)
             sample.temperature = 25.0f + (float)(sample.sequence % 10) * 0.2f;
             sample.humidity    = 60.0f + (float)(sample.sequence % 5);
         }
+
+        AlertState_Reading(sample.temperature, sample.timestamp_ms);   /* what the node has seen */
 
         /* Do not block: a full queue means Processing is behind, so drop and count */
         if (xQueueSend(sensorQueue, &sample, 0) == pdPASS)

@@ -589,3 +589,25 @@ second stands for one hour). The Sensor reads the value for the current simulate
 the next value in the list, so a policy that samples less often skips hours of data and can
 miss short events. `--offset n` skips the first n values, and `--alarm value` sets the alarm
 limit. The end-of-run summary shows how many alarm-level readings the node actually saw.
+
+## Alarm episodes and event mode
+
+With recorded data, an alarm episode is a run of consecutive readings above the alarm limit
+(`--alarm value`). The end-of-run summary now reports:
+
+- `Alarm readings`: readings above the limit that the node took.
+- `Alarm episodes`: separate episodes that the node saw. A node that reads less often can
+  miss short episodes completely.
+- `Episodes alerted`: episodes whose first alarm has left the node in a packet.
+- `Alert delay`: average and longest time from the start of an episode (the first alarm
+  reading) to the packet carrying it. One simulated second stands for one hour of data.
+
+Event mode (`--events`) can be added to the battery-aware and adaptive policies. After an
+alarm reading, the Sensor, Processing and Communication tasks keep their normal periods for
+`ALERT_HOLD_S` seconds (12), whatever the energy policy says; then the energy-saving schedule
+resumes. It spends more energy during alarms, so the battery lasts a shorter time.
+
+Limitation: a task picks up a new period only at its next wake-up, so event mode cannot wake
+a task that is in the middle of a long sleep.
+
+    ./build/ecortos --policy adaptive --events --data data/real/delhi_pm25.txt --alarm 50
