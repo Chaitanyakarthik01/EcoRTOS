@@ -611,3 +611,66 @@ Limitation: a task picks up a new period only at its next wake-up, so event mode
 a task that is in the middle of a long sleep.
 
     ./build/ecortos --policy adaptive --events --data data/real/delhi_pm25.txt --alarm 50
+
+## Recorded-data scenarios
+
+The three policies, and the two energy-aware ones again with event mode (`--events`), were run
+on recorded PM2.5 data from three cities with an alarm limit of 50 ug/m3 (the start of the
+"poor" band of the European hourly air quality scale), a 10000-unit battery, and one data
+value per simulated second (one hour of data). 13 runs in all: `experiments/run_scenarios.sh`
+runs them (four at a time; a check showed the results are identical to running them one by one),
+and `python3 experiments/analyze_scenarios.py` makes the tables and the charts
+`plots/scenario_lifetime.png`, `plots/scenario_delay.png` and `plots/scenario_tradeoff.png`.
+An episode is a run of consecutive readings above the limit; the alert delay is the time from
+the first alarm reading of an episode to the packet that carries it (simulated seconds, so
+1 s is 1 hour of data).
+
+Calm: Reykjavik (no alarms)
+
+| Policy | Lifetime (s) | Jobs S / P / C / L | Misses | Episodes in data / seen / alerted | Alert delay avg / longest (s) | Energy saved in first 300 s |
+|---|---|---|---|---|---|---|
+| Baseline | 303 | 303 / 152 / 60 / 31 | 0 | 0 / 0 / 0 | 0 / 0 | 0% |
+| Battery-aware | 334 | 263 / 113 / 55 / 18 | 0 | 0 / 0 / 0 | 0 / 0 | 7.4% |
+| Adaptive | 367 | 367 / 93 / 34 / 12 | 0 | 0 / 0 / 0 | 0 / 0 | 16.0% |
+
+Frequent episodes: Delhi, from the start of the data
+
+| Policy | Lifetime (s) | Jobs S / P / C / L | Misses | Episodes in data / seen / alerted | Alert delay avg / longest (s) | Energy saved in first 300 s |
+|---|---|---|---|---|---|---|
+| Baseline | 303 | 303 / 152 / 60 / 31 | 0 | 11 / 11 / 10 | 4.3 / 6.1 | 0% |
+| Battery-aware | 334 | 263 / 113 / 55 / 18 | 0 | 13 / 12 / 11 | 5.4 / 16.1 | 7.4% |
+| Battery-aware + events | 321 | 277 / 138 / 57 / 18 | 0 | 12 / 12 / 12 | 4.3 / 6.1 | 5.1% |
+| Adaptive | 367 | 367 / 93 / 34 / 12 | 0 | 14 / 14 / 14 | 6.7 / 16.7 | 16.0% |
+| Adaptive + events | 327 | 327 / 135 / 53 / 11 | 0 | 13 / 13 / 13 | 4 / 7.7 | 7.1% |
+
+Occasional episodes: Hyderabad, from value 1728 (13 November)
+
+| Policy | Lifetime (s) | Jobs S / P / C / L | Misses | Episodes in data / seen / alerted | Alert delay avg / longest (s) | Energy saved in first 300 s |
+|---|---|---|---|---|---|---|
+| Baseline | 303 | 303 / 152 / 60 / 31 | 0 | 10 / 10 / 10 | 4 / 6.1 | 0% |
+| Battery-aware | 334 | 263 / 113 / 55 / 18 | 0 | 10 / 10 / 10 | 4.5 / 10 | 7.4% |
+| Battery-aware + events | 322 | 272 / 134 / 57 / 18 | 0 | 10 / 10 / 10 | 3.4 / 5.1 | 4.6% |
+| Adaptive | 367 | 367 / 93 / 34 / 12 | 0 | 12 / 12 / 10 | 9.2 / 16.1 | 16.0% |
+| Adaptive + events | 331 | 331 / 128 / 51 / 11 | 0 | 10 / 10 / 10 | 4.9 / 7.6 | 6.8% |
+
+Observations:
+
+- Calm scenario: the lifetimes (303, 334 and 367 s) are exactly those of the synthetic
+  workload, so the data values do not change the energy model; only alarms can make the
+  policies behave differently.
+- Saving energy delays alerts. The adaptive policy lives longest but alerts slowest, and its
+  longest delay is about 16 hours of data time in both cities.
+- Event mode brings the delay back close to the baseline. For the adaptive policy it cuts the
+  average delay by about 40% in Delhi and 47% in Hyderabad and the longest delay by about half,
+  and it shortens the battery life by about 10% (it still beats the baseline). For the
+  battery-aware policy it cuts the longest delay by 49 to 62% for about 4% less life.
+- No deadline was missed in any run (see the Misses column).
+
+Limitations: the data is modelled (archived CAMS forecasts), at 3-hourly steps and about 45 km
+for these cities; one run per case; the new period of a task is applied at its next wake-up, so
+event mode cannot wake a task that is in a long sleep; the alarm limit and the 12 s hold are not
+tuned. Differences of about 1 s in alert delay depend on how an alarm lines up with the next
+transmission slot and should not be over-read.
+
+Data credit: Open-Meteo.com Air Quality API, based on Copernicus Atmosphere Monitoring Service
+(CAMS) information.
